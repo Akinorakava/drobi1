@@ -281,7 +281,7 @@
     <!-- 14 -->
     <div class="task-card" id="task14">
         <div class="task-title">Задание 14. Смешанное число на прямой</div>
-        <div class="task-content">Какое смешанное число соответствует дроби $\frac{4}{3}$?</div>
+        <div class="task-content">Какое смешанное число соответствует дроби $\frac{4}{3}$? (Введите в формате "1 1/3")</div>
         <input type="text" id="ans14" placeholder="Например: 1 1/3">
         <button class="btn-check" onclick="checkText(14, '1 1/3')">Проверить</button>
         <button class="btn-solution" onclick="toggleSolution(14)">Показать решение</button>
@@ -317,23 +317,29 @@
     
     let checkedTasks = new Set();
 
+    // Функция для показа/скрытия решения
     function toggleSolution(id) {
         const solBox = document.getElementById('sol' + id);
-        solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
+        if (solBox.style.display === 'block') {
+            solBox.style.display = 'none';
+        } else {
+            solBox.style.display = 'block';
+        }
     }
 
+    // Проверка текстовых ответов
     function checkText(id, correctStr) {
         const input = document.getElementById('ans' + id);
         const feedback = document.getElementById('feed' + id);
         
-        // Очистка строки: убираем пробелы, приводим к нижнему регистру
+        // Очистка строки: убираем все пробелы, приводим к нижнему регистру
         let userVal = input.value.replace(/\s+/g, '').toLowerCase();
         let correctVal = correctStr.replace(/\s+/g, '').toLowerCase();
 
         feedback.style.display = 'block';
         checkedTasks.add(id);
         
-        if (userVal === correctVal || (id === 14 && userVal === '4/3')) {
+        if (userVal === correctVal) {
             feedback.textContent = "✓ Верно!";
             feedback.className = "feedback correct";
             input.style.borderColor = "#27ae60";
@@ -345,9 +351,12 @@
         updateScore();
     }
 
+    // Проверка числовых ответов
     function checkNumber(id, correctVal) {
         const input = document.getElementById('ans' + id);
         const feedback = document.getElementById('feed' + id);
+        
+        // Заменяем запятую на точку и переводим в число
         let userVal = parseFloat(input.value.replace(',', '.'));
         
         feedback.style.display = 'block';
@@ -365,4 +374,112 @@
         updateScore();
     }
 
-    function update
+    // Обновление счетчика правильных ответов
+    function updateScore() {
+        let correct = 0;
+        for (let id of checkedTasks) {
+            const feedback = document.getElementById('feed' + id);
+            if (feedback && feedback.className.includes('correct')) {
+                correct++;
+            }
+        }
+        
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        if (checkedTasks.size > 0) {
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.textContent = `✓ Правильных ответов: ${correct} из 15`;
+        }
+    }
+
+    // Получение значения из поля ввода
+    function getVal(id) {
+        const el = document.getElementById('ans' + id);
+        return el ? el.value.trim() : '';
+    }
+
+    // Отправка результатов в Telegram
+    function sendToTeacher() {
+        const sendBtn = document.getElementById('sendBtn');
+        const statusEl = document.getElementById('sendStatus');
+
+        if (checkedTasks.size === 0) {
+            statusEl.style.display = 'block';
+            statusEl.textContent = '⚠️ Сначала решите хотя бы одну задачу!';
+            statusEl.style.color = '#f39c12';
+            return;
+        }
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = '⏳ Отправляю...';
+        statusEl.style.display = 'block';
+        statusEl.textContent = '⏳ Отправляю результаты...';
+        statusEl.style.color = '#0088cc';
+
+        // Сбор результатов
+        const results = [
+            { task: 'Задание 1', val: getVal(1), correct: getVal(1).replace(/\s+/g, '').toLowerCase() === '3/8' },
+            { task: 'Задание 2', val: getVal(2), correct: getVal(2).replace(/\s+/g, '').toLowerCase() === 'неправильная' },
+            { task: 'Задание 3', val: getVal(3), correct: getVal(3).replace(/\s+/g, '').toLowerCase() === '5/3' },
+            { task: 'Задание 4', val: getVal(4), correct: getVal(4).replace(/\s+/g, '').toLowerCase() === '2/6' || getVal(4).replace(/\s+/g, '').toLowerCase() === '1/3' },
+            { task: 'Задание 5', val: getVal(5), correct: getVal(5).replace(/\s+/g, '').toLowerCase() === '4/6' || getVal(5).replace(/\s+/g, '').toLowerCase() === '2/3' },
+            { task: 'Задание 6', val: getVal(6), correct: parseFloat(getVal(6).replace(',', '.')) === 6 },
+            { task: 'Задание 7', val: getVal(7), correct: parseFloat(getVal(7).replace(',', '.')) === 4 },
+            { task: 'Задание 8', val: getVal(8), correct: getVal(8).trim() === '=' },
+            { task: 'Задание 9', val: getVal(9), correct: getVal(9).trim() === '>' },
+            { task: 'Задание 10', val: getVal(10), correct: getVal(10).replace(/\s+/g, '').toLowerCase() === '3/6' || getVal(10).replace(/\s+/g, '').toLowerCase() === '1/2' },
+            { task: 'Задание 11', val: getVal(11), correct: getVal(11).replace(/\s+/g, '').toLowerCase() === '3/6' || getVal(11).replace(/\s+/g, '').toLowerCase() === '1/2' },
+            { task: 'Задание 12', val: getVal(12), correct: getVal(12).replace(/\s+/g, '').toLowerCase() === '5/6' },
+            { task: 'Задание 13', val: getVal(13), correct: parseFloat(getVal(13).replace(',', '.')) === 2 },
+            { task: 'Задание 14', val: getVal(14), correct: getVal(14).replace(/\s+/g, '').toLowerCase() === '11/3' || getVal(14).replace(/\s+/g, '').toLowerCase() === '4/3' },
+            { task: 'Задание 15', val: getVal(15), correct: getVal(15).replace(/\s+/g, '').toLowerCase() === '1/6' },
+        ];
+
+        let message = `🍕 *Результаты: Дроби I*\n\n`;
+        let correctCount = 0;
+
+        for (const r of results) {
+            const answer = r.val ? r.val : '—';
+            const isCorrect = r.correct && answer !== '—';
+            const mark = isCorrect ? '✅' : '❌';
+            if (isCorrect) correctCount++;
+            message += `${mark} *${r.task}:* ${answer}\n`;
+        }
+
+        message += `\n📊 Итог: *${correctCount} из ${results.length}* верно`;
+        message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
+
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                statusEl.textContent = '✅ Результаты успешно отправлены!';
+                statusEl.style.color = '#27ae60';
+                sendBtn.textContent = '✓ Отправлено';
+            } else {
+                statusEl.textContent = '❌ Ошибка отправки. Проверьте токен и ID.';
+                statusEl.style.color = '#c0392b';
+                sendBtn.disabled = false;
+                sendBtn.textContent = '📨 Отправить результаты учителю';
+            }
+        })
+        .catch(error => {
+            statusEl.textContent = '❌ Ошибка сети. Проверьте интернет.';
+            statusEl.style.color = '#c0392b';
+            sendBtn.disabled = false;
+            sendBtn.textContent = '📨 Отправить результаты учителю';
+        });
+    }
+</script>
+
+</body>
+</html>
