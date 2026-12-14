@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория: Дроби (7 класс)</title>
+    <!-- Подключение MathJax -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            margin: 0;
+            padding: 10px;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #e67e22;
+            font-size: 2em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #e67e22;
+            padding-bottom: 15px;
+            line-height: 1.2;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1em;
+        }
+        .theory-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #e67e22;
+        }
+        .theory-section h2 {
+            color: #e67e22;
+            margin-top: 0;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .theory-section h3 {
+            color: #d35400;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+        .definition, .property, .tip {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        .definition { background: #e8f4f8; border-left: 4px solid #3498db; }
+        .property { background: #fce4ec; border-left: 4px solid #e91e63; }
+        .tip { background: #e1f5fe; border-left: 4px solid #0288d1; font-style: italic; }
+        .tip::before { content: "💡 "; }
+        .formula {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2c3e50;
+            border: 2px solid #27ae60;
+            word-break: break-word;
+        }
+        ul { line-height: 1.6; margin: 10px 0; padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        .nav-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+            box-sizing: border-box;
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6em; }
+            .theory-section { padding: 15px; }
+            .formula { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍕 Теория: Дроби I</h1>
+    <p class="subtitle">Справочник для решения задач (7 класс)</p>
+
+    <!-- 1. Понятие дроби -->
+    <div class="theory-section">
+        <h2><span>🔢</span> 1. Что такое дробь?</h2>
+        <div class="definition">
+            <strong>Дробь</strong> — это число, которое обозначает часть целого. Дробь записывается в виде $\frac{a}{b}$, где <strong>$a$</strong> — числитель (сколько частей взяли), а <strong>$b$</strong> — знаменатель (на сколько частей разделили целое).
+        </div>
+        <div class="formula">
+            $\frac{\text{Количество взятых частей}}{\text{Общее количество частей}}$
+        </div>
+        <p>Например, если пиццу разрезали на 8 кусочков и взяли 1, то это $\frac{1}{8}$ пиццы. Если взяли 3 кусочка, то это $\frac{3}{8}$.</p>
+    </div>
+
+    <!-- 2. Обыкновенные дроби -->
+    <div class="theory-section">
+        <h2><span>📖</span> 2. Обыкновенные дроби</h2>
+        <div class="definition">
+            <strong>Правильная дробь</strong> — числитель меньше знаменателя (меньше 1). Пример: $\frac{3}{4}$.<br>
+            <strong>Неправильная дробь</strong> — числитель больше или равен знаменателю (больше или равна 1). Пример: $\frac{5}{4}$.
+        </div>
+        <div class="property">
+            <strong>Смешанное число</strong> — это сумма целой и дробной части. Пример: $1\frac{2}{3}$. Перевести в неправильную дробь: $1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$.
+        </div>
+    </div>
+
+    <!-- 3. Координатная прямая -->
+    <div class="theory-section">
+        <h2><span>📏</span> 3. Дроби на координатной прямой</h2>
+        <p>Чтобы отметить дробь на координатной прямой, нужно:</p>
+        <ul>
+            <li>Разделить единичный отрезок (от 0 до 1) на количество частей, равное знаменателю.</li>
+            <li>Отсчитать от нуля количество частей, равное числителю.</li>
+        </ul>
+        <div class="tip">
+            Если дробь неправильная (например, $\frac{3}{2}$), она будет больше 1. Сначала откладываем целую часть, затем остаток.
+        </div>
+    </div>
+
+    <!-- 4. Основное свойство дроби -->
+    <div class="theory-section">
+        <h2><span>⚖️</span> 4. Основное свойство дроби</h2>
+        <div class="property">
+            Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, не равное нулю, то значение дроби не изменится.
+        </div>
+        <div class="formula">
+            $\frac{a}{b} = \frac{a \cdot n}{b \cdot n} = \frac{a : m}{b : m}$
+        </div>
+        <div class="tip">
+            Это свойство позволяет приводить дроби к общему знаменателю и сокращать их.
+        </div>
+    </div>
+
+    <!-- 5. Сокращение и приведение -->
+    <div class="theory-section">
+        <h2><span>✂️</span> 5. Приведение к общему знаменателю</h2>
+        <p>Чтобы привести дроби к общему знаменателю, нужно найти наименьшее общее кратное (НОК) знаменателей и умножить числитель и знаменатель каждой дроби на соответствующий дополнительный множитель.</p>
+        <div class="formula">
+            $\frac{1}{3}$ и $\frac{2}{3} \Rightarrow \frac{2}{6}$ и $\frac{4}{6}$
+        </div>
+    </div>
+
+    <!-- 6. Сравнение дробей -->
+    <div class="theory-section">
+        <h2><span>⚖️</span> 6. Сравнение дробей</h2>
+        <ul>
+            <li>С одинаковыми знаменателями: больше та дробь, у которой числитель больше.</li>
+            <li>С разными знаменателями: сначала приводим к общему знаменателю, затем сравниваем числители.</li>
+        </ul>
+        <div class="formula">
+            $\frac{2}{3} > \frac{1}{2}$, так как $\frac{4}{6} > \frac{3}{6}$
+        </div>
+    </div>
+
+    <a href="praktika.html" class="nav-button">
+        🚀 Перейти к практическим заданиям (15 задач) →
+    </a>
+</div>
+
+</body>
+</html>
