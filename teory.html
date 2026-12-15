@@ -4,195 +4,373 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Теория: Дроби (7 класс)</title>
-    <!-- Подключение MathJax -->
+    
+    <!-- MathJax для красивых формул -->
     <script>
         MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-            svg: { fontCache: 'global' }
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
         };
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
-            margin: 0;
-            padding: 10px;
-            min-height: 100vh;
-            color: #333;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        h1 {
-            text-align: center;
-            color: #e67e22;
-            font-size: 2em;
-            margin-bottom: 10px;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 15px;
-            line-height: 1.2;
-        }
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 1em;
-        }
-        .theory-section {
-            margin-bottom: 25px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border-left: 5px solid #e67e22;
-        }
-        .theory-section h2 {
-            color: #e67e22;
-            margin-top: 0;
-            font-size: 1.4em;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .theory-section h3 {
-            color: #d35400;
-            margin-top: 15px;
-            font-size: 1.1em;
-        }
-        .definition, .property, .tip {
-            padding: 12px;
-            border-radius: 8px;
-            margin: 12px 0;
-            line-height: 1.5;
-        }
-        .definition { background: #e8f4f8; border-left: 4px solid #3498db; }
-        .property { background: #fce4ec; border-left: 4px solid #e91e63; }
-        .tip { background: #e1f5fe; border-left: 4px solid #0288d1; font-style: italic; }
-        .tip::before { content: "💡 "; }
-        .formula {
-            background: #e8f5e9;
-            padding: 12px;
-            border-radius: 8px;
-            margin: 12px 0;
-            text-align: center;
-            font-size: 1.1em;
-            font-weight: bold;
-            color: #2c3e50;
-            border: 2px solid #27ae60;
-            word-break: break-word;
-        }
-        ul { line-height: 1.6; margin: 10px 0; padding-left: 20px; }
-        li { margin-bottom: 6px; }
-        .nav-button {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 18px;
-            margin-top: 30px;
-            font-size: 1.2em;
-            font-weight: bold;
-            color: white;
-            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
-            box-sizing: border-box;
-        }
-        @media (max-width: 480px) {
-            h1 { font-size: 1.6em; }
-            .theory-section { padding: 15px; }
-            .formula { font-size: 1em; }
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #2c3e50; text-align: center; }
+        h2 { color: #2980b9; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-top: 30px; }
+        .section { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .example { background-color: #fef9e7; border-left: 4px solid #f1c40f; padding: 10px 15px; margin: 10px 0; border-radius: 4px; }
+        .example-title { font-weight: bold; color: #b7950b; margin-bottom: 5px; }
+        .step { background-color: #eaf2f8; padding: 8px 12px; margin: 5px 0; border-radius: 4px; }
+        .important { background-color: #fdedec; border-left: 4px solid #e74c3c; padding: 10px 15px; margin: 10px 0; border-radius: 4px; }
+        .formula { text-align: center; font-size: 1.1em; margin: 15px 0; }
+        .cta { display: block; text-align: center; background-color: #27ae60; color: white; padding: 15px; border-radius: 8px; text-decoration: none; font-size: 1.2em; margin-top: 30px; transition: background 0.3s; }
+        .cta:hover { background-color: #219150; }
+        ul { padding-left: 20px; }
+        
+        /* Стили для canvas */
+        canvas { border: 1px solid #ddd; background: #fff; display: block; margin: 15px auto; }
+        .canvas-caption { text-align: center; font-size: 0.9em; color: #555; margin-top: 5px; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🍕 Теория: Дроби I</h1>
-    <p class="subtitle">Справочник для решения задач (7 класс)</p>
+    <h1>📚 Теория: Дроби (7 класс)</h1>
+    <p style="text-align: center; color: #555;">Справочник для решения задач</p>
 
-    <!-- 1. Понятие дроби -->
-    <div class="theory-section">
-        <h2><span>🔢</span> 1. Что такое дробь?</h2>
-        <div class="definition">
-            <strong>Дробь</strong> — это число, которое обозначает часть целого. Дробь записывается в виде $\frac{a}{b}$, где <strong>$a$</strong> — числитель (сколько частей взяли), а <strong>$b$</strong> — знаменатель (на сколько частей разделили целое).
-        </div>
+    <!-- Раздел 1 -->
+    <div class="section">
+        <h2>🔢 1. Что такое дробь?</h2>
+        <p><b>Дробь</b> — это число, которое обозначает часть целого. Дробь записывается в виде $\frac{a}{b}$, где:</p>
+        <ul>
+            <li><b>$a$ — числитель</b> (сколько частей взяли);</li>
+            <li><b>$b$ — знаменатель</b> (на сколько частей разделили целое).</li>
+        </ul>
         <div class="formula">
-            $\frac{\text{Количество взятых частей}}{\text{Общее количество частей}}$
+            $\dfrac{\text{Количество взятых частей}}{\text{Общее количество частей}}$
         </div>
-        <p>Например, если пиццу разрезали на 8 кусочков и взяли 1, то это $\frac{1}{8}$ пиццы. Если взяли 3 кусочка, то это $\frac{3}{8}$.</p>
-    </div>
-
-    <!-- 2. Обыкновенные дроби -->
-    <div class="theory-section">
-        <h2><span>📖</span> 2. Обыкновенные дроби</h2>
-        <div class="definition">
-            <strong>Правильная дробь</strong> — числитель меньше знаменателя (меньше 1). Пример: $\frac{3}{4}$.<br>
-            <strong>Неправильная дробь</strong> — числитель больше или равен знаменателю (больше или равна 1). Пример: $\frac{5}{4}$.
-        </div>
-        <div class="property">
-            <strong>Смешанное число</strong> — это сумма целой и дробной части. Пример: $1\frac{2}{3}$. Перевести в неправильную дробь: $1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$.
+        <div class="example">
+            <div class="example-title">Пример:</div>
+            Если пиццу разрезали на 8 кусочков и взяли 1, то это $\frac{1}{8}$ пиццы. Если взяли 3 кусочка, то это $\frac{3}{8}$.
         </div>
     </div>
 
-    <!-- 3. Координатная прямая -->
-    <div class="theory-section">
-        <h2><span>📏</span> 3. Дроби на координатной прямой</h2>
+    <!-- Раздел 2 -->
+    <div class="section">
+        <h2>📖 2. Обыкновенные дроби</h2>
+        <ul>
+            <li><b>Правильная дробь</b> — числитель меньше знаменателя (дробь меньше 1).<br>Пример: $\frac{3}{4}$.</li>
+            <li><b>Неправильная дробь</b> — числитель больше или равен знаменателю (дробь больше или равна 1).<br>Пример: $\frac{5}{4}$.</li>
+            <li><b>Смешанное число</b> — это сумма целой и дробной части.<br>Пример: $1\frac{2}{3}$.</li>
+        </ul>
+        <div class="example">
+            <div class="example-title">Перевод смешанного числа в неправильную дробь:</div>
+            $1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$
+        </div>
+        <p><b>Правило:</b> чтобы перевести смешанное число в неправильную дробь, нужно целую часть умножить на знаменатель, прибавить числитель и записать результат в числитель, а знаменатель оставить без изменений.</p>
+    </div>
+
+    <!-- Раздел 3 (С CANVAS) -->
+    <div class="section">
+        <h2>📏 3. Дроби на координатной прямой</h2>
         <p>Чтобы отметить дробь на координатной прямой, нужно:</p>
+        <ol>
+            <li>Разделить единичный отрезок (от 0 до 1) на количество частей, равное <b>знаменателю</b>.</li>
+            <li>Отсчитать от нуля количество частей, равное <b>числителю</b>.</li>
+        </ol>
+
+        <div class="example">
+            <div class="example-title">Пример 1. Отметить $\frac{2}{5}$</div>
+            <div class="step"><b>Шаг 1.</b> Знаменатель равен 5 — делим отрезок от 0 до 1 на <b>5 равных частей</b>.</div>
+            <div class="step"><b>Шаг 2.</b> Числитель равен 2 — отсчитываем от нуля <b>2 такие части</b>.</div>
+            <div class="step"><b>Шаг 3.</b> Ставим точку — это и есть $\frac{2}{5}$.</div>
+            <canvas id="canvas1" width="500" height="80"></canvas>
+            <div class="canvas-caption">Рис. 1. Точка $\frac{2}{5}$ на координатной прямой</div>
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 2. Отметить неправильную дробь $\frac{7}{4}$</div>
+            <p>Если дробь неправильная (например, $\frac{7}{4}$), она будет больше 1.</p>
+            <div class="step"><b>Шаг 1.</b> Представим $\frac{7}{4}$ как смешанное число: $\frac{7}{4} = 1\frac{3}{4}$.</div>
+            <div class="step"><b>Шаг 2.</b> Сначала откладываем целую часть — сдвигаемся на <b>1</b> вправо от нуля.</div>
+            <div class="step"><b>Шаг 3.</b> Затем делим следующий единичный отрезок на 4 части и отсчитываем ещё <b>3 части</b>.</div>
+            <div class="step"><b>Шаг 4.</b> Полученная точка лежит между 1 и 2 — это и есть $\frac{7}{4}$.</div>
+            <canvas id="canvas2" width="500" height="100"></canvas>
+            <div class="canvas-caption">Рис. 2. Точки $\frac{1}{4}$, $1$ и $\frac{7}{4} = 1\frac{3}{4}$ на координатной прямой</div>
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 3. Сравнить дроби $\frac{1}{3}$ и $\frac{1}{2}$ по положению на прямой</div>
+            <p>Чем <b>больше знаменатель</b>, тем на <b>более мелкие части</b> делится единичный отрезок, и тем <b>ближе к нулю</b> будет точка.</p>
+            <div class="step">Дробь $\frac{1}{3}$ — отрезок делится на 3 части, берём 1 часть.</div>
+            <div class="step">Дробь $\frac{1}{2}$ — отрезок делится на 2 части, берём 1 часть.</div>
+            <div class="step">Точка $\frac{1}{2}$ лежит <b>правее</b> точки $\frac{1}{3}$, значит $\frac{1}{2} > \frac{1}{3}$.</div>
+            <canvas id="canvas3" width="500" height="100"></canvas>
+            <div class="canvas-caption">Рис. 3. Сравнение $\frac{1}{3}$ и $\frac{1}{2}$ на координатной прямой</div>
+        </div>
+    </div>
+
+    <!-- Раздел 4 -->
+    <div class="section">
+        <h2>⚖️ 4. Основное свойство дроби</h2>
+        <div class="important">
+            Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, не равное нулю, то значение дроби <b>не изменится</b>.
+        </div>
+        <div class="formula">
+            $\dfrac{a}{b} = \dfrac{a \cdot n}{b \cdot n} = \dfrac{a : m}{b : m}$
+        </div>
+        <p>Это свойство позволяет:</p>
         <ul>
-            <li>Разделить единичный отрезок (от 0 до 1) на количество частей, равное знаменателю.</li>
-            <li>Отсчитать от нуля количество частей, равное числителю.</li>
+            <li><b>приводить дроби к общему знаменателю;</b></li>
+            <li><b>сокращать дроби.</b></li>
         </ul>
-        <div class="tip">
-            Если дробь неправильная (например, $\frac{3}{2}$), она будет больше 1. Сначала откладываем целую часть, затем остаток.
+        <div class="example">
+            <div class="example-title">Пример (сокращение):</div>
+            $\dfrac{6}{8} = \dfrac{6 : 2}{8 : 2} = \dfrac{3}{4}$
         </div>
     </div>
 
-    <!-- 4. Основное свойство дроби -->
-    <div class="theory-section">
-        <h2><span>⚖️</span> 4. Основное свойство дроби</h2>
-        <div class="property">
-            Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, не равное нулю, то значение дроби не изменится.
+    <!-- Раздел 5 (РАСШИРЕН) -->
+    <div class="section">
+        <h2>✂️ 5. Приведение к общему знаменателю</h2>
+        <p>Чтобы привести дроби к общему знаменателю, нужно:</p>
+        <ol>
+            <li>Найти <b>наименьшее общее кратное (НОК)</b> знаменателей — это и будет новый общий знаменатель.</li>
+            <li>Для каждой дроби найти <b>дополнительный множитель</b>: разделить новый знаменатель на старый.</li>
+            <li>Умножить числитель и знаменатель каждой дроби на её дополнительный множитель.</li>
+        </ol>
+
+        <div class="example">
+            <div class="example-title">Пример. Привести дроби $\frac{1}{3}$ и $\frac{2}{5}$ к общему знаменателю.</div>
+            <div class="step"><b>Шаг 1.</b> Знаменатели: 3 и 5. Находим НОК(3, 5) = <b>15</b>. Это наш общий знаменатель.</div>
+            <div class="step"><b>Шаг 2.</b> Дополнительные множители:<br>
+                • для первой дроби: $15 : 3 = \mathbf{5}$<br>
+                • для второй дроби: $15 : 5 = \mathbf{3}$
+            </div>
+            <div class="step"><b>Шаг 3.</b> Умножаем числитель и знаменатель каждой дроби на свой множитель:<br>
+                $\dfrac{1}{3} = \dfrac{1 \cdot 5}{3 \cdot 5} = \dfrac{5}{15}$<br>
+                $\dfrac{2}{5} = \dfrac{2 \cdot 3}{5 \cdot 3} = \dfrac{6}{15}$
+            </div>
+            <div class="step"><b>Ответ:</b> $\dfrac{1}{3} = \dfrac{5}{15}$ и $\dfrac{2}{5} = \dfrac{6}{15}$.</div>
         </div>
-        <div class="formula">
-            $\frac{a}{b} = \frac{a \cdot n}{b \cdot n} = \frac{a : m}{b : m}$
-        </div>
-        <div class="tip">
-            Это свойство позволяет приводить дроби к общему знаменателю и сокращать их.
+
+        <div class="example">
+            <div class="example-title">Пример 2. Привести $\frac{3}{4}$ и $\frac{5}{6}$ к общему знаменателю.</div>
+            <div class="step"><b>Шаг 1.</b> НОК(4, 6) = <b>12</b>.</div>
+            <div class="step"><b>Шаг 2.</b> Дополнительные множители: $12 : 4 = 3$ и $12 : 6 = 2$.</div>
+            <div class="step"><b>Шаг 3.</b> $\dfrac{3}{4} = \dfrac{3 \cdot 3}{4 \cdot 3} = \dfrac{9}{12}$, &nbsp; $\dfrac{5}{6} = \dfrac{5 \cdot 2}{6 \cdot 2} = \dfrac{10}{12}$.</div>
         </div>
     </div>
 
-    <!-- 5. Сокращение и приведение -->
-    <div class="theory-section">
-        <h2><span>✂️</span> 5. Приведение к общему знаменателю</h2>
-        <p>Чтобы привести дроби к общему знаменателю, нужно найти наименьшее общее кратное (НОК) знаменателей и умножить числитель и знаменатель каждой дроби на соответствующий дополнительный множитель.</p>
-        <div class="formula">
-            $\frac{1}{3}$ и $\frac{2}{3} \Rightarrow \frac{2}{6}$ и $\frac{4}{6}$
-        </div>
-    </div>
-
-    <!-- 6. Сравнение дробей -->
-    <div class="theory-section">
-        <h2><span>⚖️</span> 6. Сравнение дробей</h2>
+    <!-- Раздел 6 -->
+    <div class="section">
+        <h2>⚖️ 6. Сравнение дробей</h2>
         <ul>
-            <li>С одинаковыми знаменателями: больше та дробь, у которой числитель больше.</li>
-            <li>С разными знаменателями: сначала приводим к общему знаменателю, затем сравниваем числители.</li>
+            <li><b>С одинаковыми знаменателями:</b> больше та дробь, у которой числитель больше.<br>
+                Пример: $\frac{3}{7} < \frac{5}{7}$.</li>
+            <li><b>С разными знаменателями:</b> сначала приводим к общему знаменателю, затем сравниваем числители.<br>
+                Пример: $\frac{2}{3} > \frac{1}{2}$, так как $\frac{4}{6} > \frac{3}{6}$.</li>
         </ul>
+    </div>
+
+    <!-- Раздел 7 (НОВЫЙ) -->
+    <div class="section">
+        <h2>➕➖ 7. Сложение и вычитание дробей</h2>
+
+        <h3 style="color: #2980b9;">🔹 Сложение и вычитание дробей с одинаковыми знаменателями</h3>
+        <div class="important">
+            Чтобы сложить (или вычесть) дроби с одинаковыми знаменателями, нужно <b>сложить (вычесть) их числители</b>, а знаменатель <b>оставить тот же</b>.
+        </div>
         <div class="formula">
-            $\frac{2}{3} > \frac{1}{2}$, так как $\frac{4}{6} > \frac{3}{6}$
+            $\dfrac{a}{c} + \dfrac{b}{c} = \dfrac{a + b}{c}$, &nbsp;&nbsp;&nbsp; $\dfrac{a}{c} - \dfrac{b}{c} = \dfrac{a - b}{c}$
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 1 (сложение):</div>
+            $\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{2 + 3}{7} = \dfrac{5}{7}$
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 2 (вычитание):</div>
+            $\dfrac{5}{9} - \dfrac{2}{9} = \dfrac{5 - 2}{9} = \dfrac{3}{9} = \dfrac{1}{3}$ (сократили на 3)
+        </div>
+
+        <h3 style="color: #2980b9; margin-top: 25px;">🔸 Сложение и вычитание дробей с разными знаменателями</h3>
+        <p>Если знаменатели разные — сначала нужно <b>привести дроби к общему знаменателю</b> (см. раздел 5), а затем действовать по правилу выше.</p>
+        
+        <p><b>Алгоритм:</b></p>
+        <ol>
+            <li>Найти <b>НОК</b> знаменателей — общий знаменатель.</li>
+            <li>Найти <b>дополнительные множители</b> для каждой дроби.</li>
+            <li>Привести дроби к общему знаменателю.</li>
+            <li>Сложить (или вычесть) числители, знаменатель оставить.</li>
+            <li>Если получилось — <b>сократить</b> дробь и/или выделить <b>целую часть</b>.</li>
+        </ol>
+
+        <div class="example">
+            <div class="example-title">Пример 3 (сложение с разными знаменателями): $\frac{1}{2} + \frac{1}{3}$</div>
+            <div class="step"><b>Шаг 1.</b> НОК(2, 3) = <b>6</b> — общий знаменатель.</div>
+            <div class="step"><b>Шаг 2.</b> Дополнительные множители: $6 : 2 = 3$ и $6 : 3 = 2$.</div>
+            <div class="step"><b>Шаг 3.</b> Приводим дроби: $\dfrac{1}{2} = \dfrac{1 \cdot 3}{2 \cdot 3} = \dfrac{3}{6}$, &nbsp; $\dfrac{1}{3} = \dfrac{1 \cdot 2}{3 \cdot 2} = \dfrac{2}{6}$.</div>
+            <div class="step"><b>Шаг 4.</b> Складываем: $\dfrac{3}{6} + \dfrac{2}{6} = \dfrac{3 + 2}{6} = \dfrac{5}{6}$.</div>
+            <div class="step"><b>Ответ:</b> $\dfrac{5}{6}$.</div>
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 4 (вычитание с разными знаменателями): $\frac{3}{4} - \frac{1}{2}$</div>
+            <div class="step"><b>Шаг 1.</b> НОК(4, 2) = <b>4</b>.</div>
+            <div class="step"><b>Шаг 2.</b> Дополнительные множители: $4 : 4 = 1$ и $4 : 2 = 2$.</div>
+            <div class="step"><b>Шаг 3.</b> Приводим: $\dfrac{3}{4}$ остаётся, $\dfrac{1}{2} = \dfrac{1 \cdot 2}{2 \cdot 2} = \dfrac{2}{4}$.</div>
+            <div class="step"><b>Шаг 4.</b> Вычитаем: $\dfrac{3}{4} - \dfrac{2}{4} = \dfrac{3 - 2}{4} = \dfrac{1}{4}$.</div>
+            <div class="step"><b>Ответ:</b> $\dfrac{1}{4}$.</div>
+        </div>
+
+        <div class="example">
+            <div class="example-title">Пример 5 (с выделением целой части): $\frac{5}{6} + \frac{4}{3}$</div>
+            <div class="step"><b>Шаг 1.</b> НОК(6, 3) = <b>6</b>.</div>
+            <div class="step"><b>Шаг 2.</b> Дополнительные множители: $6 : 6 = 1$ и $6 : 3 = 2$.</div>
+            <div class="step"><b>Шаг 3.</b> $\dfrac{5}{6}$ остаётся, $\dfrac{4}{3} = \dfrac{4 \cdot 2}{3 \cdot 2} = \dfrac{8}{6}$.</div>
+            <div class="step"><b>Шаг 4.</b> $\dfrac{5}{6} + \dfrac{8}{6} = \dfrac{13}{6}$.</div>
+            <div class="step"><b>Шаг 5.</b> Выделяем целую часть: $\dfrac{13}{6} = 2\frac{1}{6}$.</div>
+            <div class="step"><b>Ответ:</b> $2\dfrac{1}{6}$.</div>
+        </div>
+
+        <div class="important">
+            💡 <b>Совет:</b> перед сложением/вычитанием всегда проверяйте — нельзя ли сразу сократить дроби? Это упростит вычисления.
         </div>
     </div>
 
-    <a href="praktika.html" class="nav-button">
-        🚀 Перейти к практическим заданиям (15 задач) →
-    </a>
-</div>
+    <a href="praktika.html" class="cta">🚀 Перейти к практическим заданиям (15 задач) →</a>
+
+    <script>
+        // Функция для рисования координатной прямой
+        function drawCoordinateLine(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            const startX = 50;
+            const endX = canvas.width - 50;
+            const y = canvas.height / 2;
+            const lineLength = endX - startX;
+            
+            // Рисуем ось
+            ctx.beginPath();
+            ctx.moveTo(startX, y);
+            ctx.lineTo(endX, y);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Стрелка
+            ctx.beginPath();
+            ctx.moveTo(endX, y);
+            ctx.lineTo(endX - 10, y - 5);
+            ctx.lineTo(endX - 10, y + 5);
+            ctx.fillStyle = '#333';
+            ctx.fill();
+
+            // Подписи 0 и конечное значение
+            ctx.font = "14px Arial";
+            ctx.fillStyle = "#333";
+            ctx.textAlign = "center";
+            
+            ctx.beginPath();
+            ctx.moveTo(startX, y - 5);
+            ctx.lineTo(startX, y + 5);
+            ctx.stroke();
+            ctx.fillText("0", startX, y + 20);
+
+            ctx.beginPath();
+            ctx.moveTo(endX, y - 5);
+            ctx.lineTo(endX, y + 5);
+            ctx.stroke();
+            ctx.fillText(config.endLabel, endX, y + 20);
+
+            // Рисуем деления
+            const divisions = config.divisions;
+            const step = lineLength / divisions;
+            
+            ctx.strokeStyle = '#999';
+            ctx.lineWidth = 1;
+            for (let i = 1; i < divisions; i++) {
+                const x = startX + i * step;
+                ctx.beginPath();
+                ctx.moveTo(x, y - 3);
+                ctx.lineTo(x, y + 3);
+                ctx.stroke();
+            }
+
+            // Рисуем отметки целых чисел (если заданы)
+            if (config.integerMarks && config.integerMarks.length > 0) {
+                config.integerMarks.forEach(mark => {
+                    const x = startX + mark.position * step;
+                    // Большая вертикальная черта
+                    ctx.beginPath();
+                    ctx.moveTo(x, y - 10);
+                    ctx.lineTo(x, y + 10);
+                    ctx.strokeStyle = '#27ae60';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    // Подпись
+                    ctx.fillStyle = "#27ae60";
+                    ctx.font = "bold 14px Arial";
+                    ctx.fillText(mark.label, x, y + 28);
+                });
+            }
+
+            // Рисуем точки
+            config.points.forEach(point => {
+                const x = startX + point.position * step;
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = point.color || '#e74c3c';
+                ctx.fill();
+                
+                // Подпись точки
+                ctx.fillStyle = point.labelColor || "#333";
+                ctx.font = "bold 13px Arial";
+                ctx.fillText(point.label, x, y - 12);
+            });
+        }
+
+        // Рисуем примеры при загрузке страницы
+        window.onload = function() {
+            // Пример 1: 2/5
+            drawCoordinateLine('canvas1', {
+                endLabel: '1',
+                divisions: 5,
+                points: [
+                    { position: 2, label: '2/5', color: '#e74c3c' }
+                ]
+            });
+
+            // Пример 2: 7/4 = 1 3/4 — с 3 точками и отметкой целой 1
+            drawCoordinateLine('canvas2', {
+                endLabel: '2',
+                divisions: 8, // 2 единичных отрезка по 4 части = 8 частей
+                integerMarks: [
+                    { position: 4, label: '1' } // 4 деления = 1 целая
+                ],
+                points: [
+                    { position: 1, label: '1/4', color: '#3498db', labelColor: '#3498db' },
+                    { position: 4, label: '1', color: '#27ae60', labelColor: '#27ae60' },
+                    { position: 7, label: '7/4', color: '#e74c3c' }
+                ]
+            });
+
+            // Пример 3: сравнение 1/3 и 1/2
+            drawCoordinateLine('canvas3', {
+                endLabel: '1',
+                divisions: 6, // НОК(3,2) = 6
+                points: [
+                    { position: 2, label: '1/3', color: '#3498db' },
+                    { position: 3, label: '1/2', color: '#e74c3c' }
+                ]
+            });
+        };
+    </script>
 
 </body>
 </html>
