@@ -33,7 +33,8 @@
         .incorrect { color: #c0392b; }
         canvas { border: 2px solid #000; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
         .canvas-instruction { font-size: 0.9em; color: #555; text-align: center; margin-bottom: 5px; }
-        #sendStatus { margin-top: 15px; padding: 12px; border-radius: 5px; font-weight: bold; display: none; text-align: center; }
+        #sendStatus { margin-top: 15px; padding: 12px; border-radius: 5px; font-weight: bold; display: none; text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; word-wrap: break-word; }
+        .debug-info { margin-top: 10px; font-size: 0.85em; color: #666; background: #f0f0f0; padding: 8px; border-radius: 4px; text-align: left; font-family: monospace; }
     </style>
 </head>
 <body>
@@ -282,7 +283,6 @@
         function drawLine() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Основная ось — ЧЁРНАЯ, толстая
             ctx.beginPath();
             ctx.moveTo(50, 50);
             ctx.lineTo(550, 50);
@@ -290,7 +290,6 @@
             ctx.lineWidth = 3;
             ctx.stroke();
 
-            // Стрелка
             ctx.beginPath();
             ctx.moveTo(550, 50);
             ctx.lineTo(540, 45);
@@ -303,7 +302,6 @@
             ctx.fillStyle = "#000000";
             ctx.textAlign = "center";
 
-            // 0
             ctx.beginPath();
             ctx.moveTo(50, 40);
             ctx.lineTo(50, 60);
@@ -312,14 +310,12 @@
             ctx.stroke();
             ctx.fillText("0", 50, 78);
 
-            // 1
             ctx.beginPath();
             ctx.moveTo(550, 40);
             ctx.lineTo(550, 60);
             ctx.stroke();
             ctx.fillText("1", 550, 78);
 
-            // Промежуточные деления — ЧЁРНЫЕ, БЕЗ ПОДПИСЕЙ
             ctx.strokeStyle = '#000000';
             ctx.lineWidth = 2;
             for(let i = 1; i < 6; i++) {
@@ -330,7 +326,6 @@
                 ctx.stroke();
             }
 
-            // Точки пользователя
             ctx.fillStyle = '#e74c3c';
             clicks.forEach(x => {
                 ctx.beginPath();
@@ -403,6 +398,7 @@
             statusEl.style.display = 'block';
             statusEl.textContent = '⏳ Отправляю результаты...';
             statusEl.style.color = '#0088cc';
+            statusEl.className = '';
 
             // Собираем все ответы
             const results = [];
@@ -420,7 +416,7 @@
 
             // Подсчёт правильных
             let correctCount = 0;
-            let message = `📚 Результаты практики: Дроби\n\n`;
+            let message = '📚 Результаты практики: Дроби\n\n';
 
             for (const r of results) {
                 const answer = r.val ? r.val.trim() : '—';
@@ -441,26 +437,38 @@
             message += `\n📊 Итог: ${correctCount} из 15 верно`;
             message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
 
+            console.log('Сообщение для отправки:', message);
+            console.log('BOT_TOKEN:', BOT_TOKEN.substring(0, 20) + '...');
+            console.log('CHAT_ID:', CHAT_ID);
+
             // Формируем URL Telegram API
             const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
             const body = JSON.stringify({
                 chat_id: CHAT_ID,
-                text: message,
-                parse_mode: 'Markdown'
+                text: message
+                // parse_mode УБРАН — отправляем как обычный текст, чтобы не было ошибок парсинга
             });
 
-            // Пробуем несколько способов отправки
+            // Список прокси для обхода CORS
             const proxies = [
-                url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-                url => url // прямая отправка
+                url => url, // 1. Прямая отправка (если файл открыт через сервер)
+                url => `https://corsproxy.io/?${encodeURIComponent(url)}`, // 2. corsproxy.io
+                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, // 3. allorigins
+                url => `https://cors-anywhere.herokuapp.com/${url}` // 4. cors-anywhere
             ];
 
             let proxyIndex = 0;
+            let lastError = '';
 
             function trySend() {
                 if (proxyIndex >= proxies.length) {
-                    statusEl.textContent = '❌ Не удалось отправить. Проверьте интернет и напишите боту /start в Telegram.';
+                    let errorMsg = `❌ Не удалось отправить через ${proxies.length} способов.\n`;
+                    errorMsg += `Последняя ошибка: ${lastError}\n\n`;
+                    errorMsg += `Что делать:\n`;
+                    errorMsg += `1. Убедитесь, что написали /start боту в Telegram\n`;
+                    errorMsg += `2. Откройте файл через локальный сервер (не двойным кликом)\n`;
+                    errorMsg += `3. Нажмите F12 и посмотрите вкладку Console`;
+                    statusEl.innerHTML = errorMsg.replace(/\n/g, '<br>');
                     statusEl.style.color = '#c0392b';
                     sendBtn.disabled = false;
                     sendBtn.textContent = '📨 Отправить результаты учителю';
@@ -468,32 +476,36 @@
                 }
 
                 const proxyUrl = proxies[proxyIndex](telegramUrl);
-                console.log('Попытка отправки через:', proxyUrl);
+                console.log(`Попытка ${proxyIndex + 1} через:`, proxyUrl);
 
                 fetch(proxyUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: body
                 })
-                .then(response => response.json())
+                .then(response => {
+                    console.log('HTTP статус:', response.status);
+                    return response.json();
+                })
                 .then(data => {
-                    console.log('Telegram response:', data);
+                    console.log('Ответ Telegram:', data);
                     if (data.ok) {
                         statusEl.textContent = '✅ Результаты успешно отправлены!';
                         statusEl.style.color = '#27ae60';
                         sendBtn.textContent = '✓ Отправлено';
                     } else {
-                        const errorMsg = data.description || 'неизвестная ошибка';
-                        console.error('Telegram error:', errorMsg);
+                        const errorMsg = data.description || JSON.stringify(data);
+                        lastError = errorMsg;
+                        console.error('Telegram ошибка:', errorMsg);
                         
                         if (errorMsg.includes('chat not found') || errorMsg.includes('blocked')) {
-                            statusEl.textContent = `❌ Бот не может писать вам. Напишите боту /start в Telegram. (Ошибка: ${errorMsg})`;
+                            statusEl.innerHTML = `❌ Бот не может писать вам.<br><b>Напишите боту /start в Telegram!</b><br>Ошибка: ${errorMsg}`;
                         } else if (errorMsg.includes('Unauthorized')) {
-                            statusEl.textContent = `❌ Неверный токен бота. (Ошибка: ${errorMsg})`;
+                            statusEl.innerHTML = `❌ Неверный токен бота.<br>Ошибка: ${errorMsg}`;
                         } else if (errorMsg.includes('Bad Request')) {
-                            statusEl.textContent = `❌ Неверный Chat ID. (Ошибка: ${errorMsg})`;
+                            statusEl.innerHTML = `❌ Неверный Chat ID или формат сообщения.<br>Ошибка: ${errorMsg}`;
                         } else {
-                            statusEl.textContent = `❌ Ошибка: ${errorMsg}`;
+                            statusEl.innerHTML = `❌ Ошибка: ${errorMsg}`;
                         }
                         statusEl.style.color = '#c0392b';
                         sendBtn.disabled = false;
@@ -501,7 +513,8 @@
                     }
                 })
                 .catch(error => {
-                    console.log(`Proxy ${proxyIndex} failed, trying next...`, error);
+                    console.log(`Попытка ${proxyIndex + 1} не удалась:`, error.message);
+                    lastError = error.message;
                     proxyIndex++;
                     trySend();
                 });
