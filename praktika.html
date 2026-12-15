@@ -3,19 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Практика: Дроби (7 класс) - Обновленная версия</title>
+    <title>Практика: Дроби (7 класс)</title>
     
-    <!-- Подключение MathJax для отображения формул -->
     <script>
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            },
-            startup: {
-                ready: () => {
-                    MathJax.startup.defaultReady();
-                }
             }
         };
     </script>
@@ -36,10 +30,18 @@
         .feedback { margin-top: 10px; font-weight: bold; }
         .correct { color: #27ae60; }
         .incorrect { color: #c0392b; }
-        
-        /* Styles for Task 4 Canvas */
-        canvas { border: 1px solid #ddd; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
+        canvas { border: 1px solid #999; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
         .canvas-instruction { font-size: 0.9em; color: #555; text-align: center; margin-bottom: 5px; }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .modal { background: white; padding: 25px; border-radius: 10px; max-width: 400px; width: 90%; text-align: center; }
+        .modal h3 { margin-top: 0; color: #2c3e50; }
+        .modal input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .status-msg { margin-top: 15px; padding: 10px; border-radius: 5px; font-weight: bold; }
+        .status-success { background: #d4edda; color: #155724; }
+        .status-error { background: #f8d7da; color: #721c24; }
+        .status-loading { background: #fff3cd; color: #856404; }
     </style>
 </head>
 <body>
@@ -51,14 +53,14 @@
     <div class="task-card" id="task1">
         <div class="task-title">Задание 1. Понятие дроби</div>
         <div class="task-content">Пиццу разрезали на 8 равных кусков. Взяли 3 куска. Какая дробь соответствует взятой части?</div>
-        <input type="text" id="ans1" placeholder="Например: 2/5">
+        <input type="text" id="ans1" placeholder="Например: 3/8">
         <button onclick="checkTask(1, '3/8')">Проверить</button>
         <button class="secondary" onclick="toggleSolution(1)">Показать решение</button>
         <div id="sol1" class="solution">Числитель — сколько взяли (3), знаменатель — на сколько частей разделили (8). Ответ: $\frac{3}{8}$.</div>
         <div id="feed1" class="feedback"></div>
     </div>
 
-    <!-- Задание 2 (ИЗМЕНЕНО: Сумма дробей) -->
+    <!-- Задание 2 -->
     <div class="task-card" id="task2">
         <div class="task-title">Задание 2. Сложение дробей</div>
         <div class="task-content">Вычислите сумму: $\frac{2}{7} + \frac{3}{7}$</div>
@@ -73,14 +75,14 @@
     <div class="task-card" id="task3">
         <div class="task-title">Задание 3. Смешанное число</div>
         <div class="task-content">Переведите смешанное число $1\frac{2}{3}$ в неправильную дробь.</div>
-        <input type="text" id="ans3" placeholder="Например: 2/5">
+        <input type="text" id="ans3" placeholder="Например: 5/3">
         <button onclick="checkTask(3, '5/3')">Проверить</button>
         <button class="secondary" onclick="toggleSolution(3)">Показать решение</button>
         <div id="sol3" class="solution">$1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$.</div>
         <div id="feed3" class="feedback"></div>
     </div>
 
-    <!-- Задание 4 (ИЗМЕНЕНО: Координатная прямая с Canvas) -->
+    <!-- Задание 4 -->
     <div class="task-card" id="task4">
         <div class="task-title">Задание 4. Координатная прямая (Интерактив)</div>
         <div class="task-content">
@@ -88,7 +90,7 @@
             Кликните мышкой примерно в тех местах, где должны находиться эти точки.
         </div>
         <div class="canvas-instruction">Кликайте по прямой ниже:</div>
-        <canvas id="coordCanvas" width="600" height="100"></canvas>
+        <canvas id="coordCanvas" width="600" height="110"></canvas>
         <button onclick="checkCanvasTask()">Проверить отметки</button>
         <button class="secondary" onclick="resetCanvas()">Сбросить</button>
         <button class="secondary" onclick="toggleSolution(4)">Показать решение</button>
@@ -96,7 +98,7 @@
         <div id="feed4" class="feedback"></div>
     </div>
 
-    <!-- Задание 5 (ИЗМЕНЕНО: Вычитание с разным знаменателем) -->
+    <!-- Задание 5 -->
     <div class="task-card" id="task5">
         <div class="task-title">Задание 5. Вычитание дробей с разным знаменателем</div>
         <div class="task-content">Вычислите: $\frac{3}{4} - \frac{1}{2}$</div>
@@ -107,7 +109,7 @@
         <div id="feed5" class="feedback"></div>
     </div>
 
-    <!-- Задание 6 (ИЗМЕНЕНО: Домножение 1/3 до 4/12) -->
+    <!-- Задание 6 -->
     <div class="task-card" id="task6">
         <div class="task-title">Задание 6. Основное свойство дроби</div>
         <div class="task-content">Дана дробь $\frac{1}{3}$. На какое число нужно умножить её числитель и знаменатель, чтобы получить дробь $\frac{4}{12}$?</div>
@@ -118,7 +120,7 @@
         <div id="feed6" class="feedback"></div>
     </div>
 
-    <!-- Задание 7 (ИЗМЕНЕНО: Подобное 6) -->
+    <!-- Задание 7 -->
     <div class="task-card" id="task7">
         <div class="task-title">Задание 7. Основное свойство дроби (2)</div>
         <div class="task-content">Дана дробь $\frac{2}{5}$. На какое число нужно умножить её числитель и знаменатель, чтобы получить дробь $\frac{10}{25}$?</div>
@@ -184,7 +186,7 @@
         <div id="feed12" class="feedback"></div>
     </div>
 
-    <!-- Задание 13 (ИЗМЕНЕНО: Сложение с разным знаменателем) -->
+    <!-- Задание 13 -->
     <div class="task-card" id="task13">
         <div class="task-title">Задание 13. Сложение дробей с разным знаменателем</div>
         <div class="task-content">Вычислите: $\frac{1}{2} + \frac{1}{3}$</div>
@@ -199,7 +201,7 @@
     <div class="task-card" id="task14">
         <div class="task-title">Задание 14. Смешанное число на прямой</div>
         <div class="task-content">Какое смешанное число соответствует дроби $\frac{4}{3}$? (Введите в формате "1 1/3")</div>
-        <input type="text" id="ans14" placeholder="Например: 1 2/4">
+        <input type="text" id="ans14" placeholder="Например: 1 1/3">
         <button onclick="checkTask(14, ['1 1/3', '1+1/3'])">Проверить</button>
         <button class="secondary" onclick="toggleSolution(14)">Показать решение</button>
         <div id="sol14" class="solution">$\frac{4}{3} = 1$ целая и $\frac{1}{3}$ в остатке. Ответ: $1\frac{1}{3}$.</div>
@@ -218,26 +220,61 @@
     </div>
 
     <div style="text-align: center; margin-top: 30px;">
-        <button onclick="alert('Результаты отправлены!')" style="font-size: 1.2em; padding: 10px 20px;">📨 Отправить результаты учителю</button>
+        <button onclick="openSendModal()" style="font-size: 1.2em; padding: 10px 20px;">📨 Отправить результаты учителю</button>
     </div>
     
     <div style="text-align: center; margin-top: 20px;">
         <a href="teory.html" style="color: #2980b9; text-decoration: none;">← Вернуться к теории</a>
     </div>
 
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="sendModal">
+        <div class="modal">
+            <h3>📨 Отправка результатов</h3>
+            <p>Введите ваше имя (Фамилия Имя):</p>
+            <input type="text" id="studentName" placeholder="Иванов Иван">
+            <div class="modal-buttons">
+                <button onclick="sendToTelegram()">Отправить</button>
+                <button class="secondary" onclick="closeSendModal()">Отмена</button>
+            </div>
+            <div id="sendStatus" class="status-msg" style="display:none;"></div>
+        </div>
+    </div>
+
     <script>
-        // Функция проверки обычных текстовых ответов
-        function checkTask(taskNum, correctAnswers) {
-            let input = document.getElementById('ans' + taskNum).value.trim().replace(/\s+/g, ''); // убираем пробелы
+        // ================= НАСТРОЙКИ TELEGRAM =================
+        const BOT_TOKEN = '8980856407:AAGYzc9NrHAFA_Jfe9BxJptIuOJF219iMTA';
+        const CHAT_ID = '52504489';
+        // ======================================================
+
+        const correctAnswers = {
+            1: ['3/8'],
+            2: ['5/7'],
+            3: ['5/3'],
+            4: 'canvas',
+            5: ['1/4'],
+            6: ['4'],
+            7: ['5'],
+            8: ['='],
+            9: ['>'],
+            10: ['3/6', '1/2'],
+            11: ['3/6', '1/2'],
+            12: ['5/6'],
+            13: ['5/6'],
+            14: ['1 1/3', '1+1/3'],
+            15: ['1/6']
+        };
+
+        let canvasTaskResult = null;
+
+        function checkTask(taskNum, correctAns) {
+            let input = document.getElementById('ans' + taskNum).value.trim().replace(/\s+/g, '');
             let feedback = document.getElementById('feed' + taskNum);
             
-            // Приводим правильные ответы к формату без пробелов для сравнения
-            if (!Array.isArray(correctAnswers)) {
-                correctAnswers = [correctAnswers];
-            }
-            correctAnswers = correctAnswers.map(ans => ans.replace(/\s+/g, ''));
+            if (!Array.isArray(correctAns)) correctAns = [correctAns];
+            correctAns = correctAns.map(ans => ans.replace(/\s+/g, ''));
 
-            if (correctAnswers.includes(input)) {
+            if (correctAns.includes(input)) {
                 feedback.innerHTML = "Верно! ✅";
                 feedback.className = "feedback correct";
             } else {
@@ -246,103 +283,104 @@
             }
         }
 
-        // Показать/скрыть решение
         function toggleSolution(taskNum) {
             let sol = document.getElementById('sol' + taskNum);
             if (sol.style.display === "block") {
                 sol.style.display = "none";
             } else {
                 sol.style.display = "block";
-                // Перекомпилируем MathJax, чтобы формулы в решении отобразились
                 if (window.MathJax && MathJax.typesetPromise) {
                     MathJax.typesetPromise([sol]);
                 }
             }
         }
 
-        // --- ЛОГИКА ДЛЯ ЗАДАНИЯ 4 (CANVAS) ---
+        // --- ЗАДАНИЕ 4 (CANVAS) — ЧЁРНЫЕ ГРАНИЦЫ ---
         const canvas = document.getElementById('coordCanvas');
         const ctx = canvas.getContext('2d');
-        let clicks = []; // Массив координат X кликов
+        let clicks = [];
 
         function drawLine() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Рисуем ось
+            // Основная ось — ЧЁРНАЯ, толстая
             ctx.beginPath();
             ctx.moveTo(50, 50);
             ctx.lineTo(550, 50);
-            ctx.strokeStyle = '#333';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 3;
             ctx.stroke();
 
-            // Стрелка
+            // Стрелка — чёрная
             ctx.beginPath();
             ctx.moveTo(550, 50);
             ctx.lineTo(540, 45);
             ctx.lineTo(540, 55);
+            ctx.closePath();
+            ctx.fillStyle = '#000000';
             ctx.fill();
 
-            // Деления (0 и 1)
-            // 0 -> x=50, 1 -> x=550. Длина = 500px.
-            // Шаг 1/6 = 500 / 6 ≈ 83.33 px
-            
-            ctx.font = "14px Arial";
-            ctx.fillStyle = "#333";
+            ctx.font = "bold 15px Arial";
+            ctx.fillStyle = "#000000";
             ctx.textAlign = "center";
 
-            // Рисуем 0
+            // 0 — чёрный длинный штрих
             ctx.beginPath();
-            ctx.moveTo(50, 45);
-            ctx.lineTo(50, 55);
+            ctx.moveTo(50, 40);
+            ctx.lineTo(50, 60);
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
             ctx.stroke();
-            ctx.fillText("0", 50, 75);
+            ctx.fillText("0", 50, 78);
 
-            // Рисуем 1
+            // 1 — чёрный длинный штрих
             ctx.beginPath();
-            ctx.moveTo(550, 45);
-            ctx.lineTo(550, 55);
+            ctx.moveTo(550, 40);
+            ctx.lineTo(550, 60);
             ctx.stroke();
-            ctx.fillText("1", 550, 75);
+            ctx.fillText("1", 550, 78);
 
-            // Рисуем промежуточные деления (1/6, 2/6 ... 5/6) бледно
-            ctx.strokeStyle = '#ccc';
-            ctx.lineWidth = 1;
-            for(let i=1; i<6; i++) {
+            // Промежуточные деления — ЧЁРНЫЕ, хорошо видны
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            for(let i = 1; i < 6; i++) {
                 let x = 50 + (i * (500/6));
                 ctx.beginPath();
-                ctx.moveTo(x, 45);
-                ctx.lineTo(x, 55);
+                ctx.moveTo(x, 42);
+                ctx.lineTo(x, 58);
                 ctx.stroke();
+                
+                // Подписи делений
+                ctx.fillStyle = "#000000";
+                ctx.font = "12px Arial";
+                ctx.fillText(i + "/6", x, 95);
             }
 
-            // Рисуем точки кликов
+            // Точки пользователя — крупные красные
             ctx.fillStyle = '#e74c3c';
             clicks.forEach(x => {
                 ctx.beginPath();
-                ctx.arc(x, 50, 5, 0, Math.PI * 2);
+                ctx.arc(x, 50, 7, 0, Math.PI * 2);
                 ctx.fill();
             });
         }
 
-        // Обработка клика
         canvas.addEventListener('mousedown', function(e) {
             const rect = canvas.getBoundingClientRect();
             const x = e.clientX - rect.left;
-            
-            // Ограничиваем клики пределами линии (50..550)
             if (x >= 50 && x <= 550) {
                 if (clicks.length < 4) {
                     clicks.push(x);
                     drawLine();
                 } else {
-                    alert("Вы уже поставили 4 точки. Нажмите 'Сбросить', если хотите попробовать снова.");
+                    alert("Вы уже поставили 4 точки. Нажмите 'Сбросить'.");
                 }
             }
         });
 
         function resetCanvas() {
             clicks = [];
+            canvasTaskResult = null;
             drawLine();
             document.getElementById('feed4').innerHTML = "";
         }
@@ -352,18 +390,13 @@
             if (clicks.length !== 4) {
                 feed.innerHTML = "Поставьте ровно 4 точки!";
                 feed.className = "feedback incorrect";
+                canvasTaskResult = null;
                 return;
             }
 
-            // Целевые позиции в пикселях (относительно начала канваса)
-            // Start = 50, End = 550. Step = 500/6.
-            // Targets: 1/6, 2/6, 4/6, 5/6
             let targets = [1, 2, 4, 5].map(k => 50 + k * (500/6));
-            
-            // Сортируем клики пользователя, чтобы сопоставить их с сортированными целями
             let userClicks = [...clicks].sort((a, b) => a - b);
-            
-            let tolerance = 25; // Допуск в пикселях (~половина шага)
+            let tolerance = 25;
             let correctCount = 0;
 
             for (let i = 0; i < 4; i++) {
@@ -375,15 +408,123 @@
             if (correctCount === 4) {
                 feed.innerHTML = "Отлично! Все точки отмечены верно. ✅";
                 feed.className = "feedback correct";
+                canvasTaskResult = 'correct';
             } else {
-                feed.innerHTML = `Попытка не совсем точна. Верно отмечено точек: ${correctCount} из 4. Попробуйте сбросить и внимательнее. ❌`;
+                feed.innerHTML = `Верно отмечено точек: ${correctCount} из 4. ❌`;
                 feed.className = "feedback incorrect";
+                canvasTaskResult = 'incorrect';
             }
         }
 
-        // Инициализация канваса при загрузке
         window.onload = drawLine;
 
+        // ================= ОТПРАВКА В TELEGRAM =================
+        
+        function openSendModal() {
+            document.getElementById('sendModal').style.display = 'flex';
+            document.getElementById('sendStatus').style.display = 'none';
+            document.getElementById('studentName').value = localStorage.getItem('studentName') || '';
+        }
+
+        function closeSendModal() {
+            document.getElementById('sendModal').style.display = 'none';
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('sendStatus');
+            status.innerHTML = message;
+            status.className = 'status-msg status-' + type;
+            status.style.display = 'block';
+        }
+
+        function collectAnswers() {
+            const results = [];
+            for (let i = 1; i <= 15; i++) {
+                if (i === 4) {
+                    let canvasAns = canvasTaskResult === 'correct' ? '✅ верно' : 
+                                    canvasTaskResult === 'incorrect' ? '❌ неверно' : '— не выполнено';
+                    results.push({ num: i, answer: canvasAns });
+                } else {
+                    const input = document.getElementById('ans' + i);
+                    const userAnswer = input ? input.value.trim() : '';
+                    results.push({ num: i, answer: userAnswer || '— не выполнено' });
+                }
+            }
+            return results;
+        }
+
+        function countCorrect(answers) {
+            let correct = 0;
+            answers.forEach(item => {
+                if (item.num === 4) {
+                    if (canvasTaskResult === 'correct') correct++;
+                } else {
+                    const userAns = item.answer.replace(/\s+/g, '');
+                    const correctList = correctAnswers[item.num].map(a => a.replace(/\s+/g, ''));
+                    if (correctList.includes(userAns)) correct++;
+                }
+            });
+            return correct;
+        }
+
+        function buildMessage(studentName, answers, correctCount) {
+            const now = new Date();
+            const dateStr = now.toLocaleString('ru-RU');
+            
+            let msg = `📚 *Результаты практики: Дроби*\n`;
+            msg += `👤 Ученик: *${studentName}*\n`;
+            msg += `📅 Дата: ${dateStr}\n`;
+            msg += `🏆 Правильных ответов: *${correctCount} из 15*\n\n`;
+            msg += `📝 *Ответы по заданиям:*\n`;
+            
+            answers.forEach(item => {
+                msg += `Задание ${item.num}: ${item.answer}\n`;
+            });
+            
+            return msg;
+        }
+
+        async function sendToTelegram() {
+            const studentName = document.getElementById('studentName').value.trim();
+            
+            if (!studentName) {
+                showStatus('⚠️ Пожалуйста, введите ваше имя!', 'error');
+                return;
+            }
+
+            localStorage.setItem('studentName', studentName);
+            showStatus('⏳ Отправка...', 'loading');
+
+            const answers = collectAnswers();
+            const correctCount = countCorrect(answers);
+            const message = buildMessage(studentName, answers, correctCount);
+
+            try {
+                const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.ok) {
+                    showStatus('✅ Результаты успешно отправлены!', 'success');
+                    setTimeout(() => closeSendModal(), 2500);
+                } else {
+                    console.error('Telegram API error:', data);
+                    showStatus(`❌ Ошибка: ${data.description || 'неизвестная'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                showStatus('❌ Ошибка сети. Проверьте интернет.', 'error');
+            }
+        }
     </script>
 </body>
 </html>
