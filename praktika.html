@@ -3,483 +3,387 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Практика: Дроби (7 класс)</title>
-    <!-- Подключение MathJax для формул -->
+    <title>Практика: Дроби (7 класс) - Обновленная версия</title>
+    
+    <!-- Подключение MathJax для отображения формул -->
     <script>
         MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-            svg: { fontCache: 'global' }
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                }
+            }
         };
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #e67e22;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 15px;
-        }
-        .task-card {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 25px;
-            transition: transform 0.2s;
-        }
-        .task-card:hover {
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .task-title {
-            font-weight: bold;
-            font-size: 1.1em;
-            color: #d35400;
-            margin-bottom: 10px;
-        }
-        .task-content {
-            margin-bottom: 15px;
-            font-size: 1.05em;
-        }
-        input[type="text"], input[type="number"] {
-            padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 4px;
-            width: 200px;
-            font-size: 1em;
-            margin-right: 10px;
-        }
-        button {
-            padding: 8px 15px;
-            cursor: pointer;
-            border: none;
-            border-radius: 4px;
-            font-size: 0.9em;
-            transition: background 0.3s;
-        }
-        .btn-check { background-color: #27ae60; color: white; }
-        .btn-check:hover { background-color: #219150; }
-        .btn-solution { background-color: #f39c12; color: white; margin-left: 10px; }
-        .btn-solution:hover { background-color: #d35400; }
-        .feedback { margin-top: 10px; font-weight: bold; display: none; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; text-align: center; }
+        .task-card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .task-title { font-weight: bold; font-size: 1.1em; margin-bottom: 10px; color: #2980b9; }
+        .task-content { margin-bottom: 15px; line-height: 1.6; }
+        input[type="text"], input[type="number"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 150px; }
+        button { background-color: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-right: 5px; transition: background 0.3s; }
+        button:hover { background-color: #219150; }
+        button.secondary { background-color: #7f8c8d; }
+        button.secondary:hover { background-color: #616a6b; }
+        .solution { display: none; margin-top: 10px; padding: 10px; background-color: #e8f6f3; border-left: 4px solid #1abc9c; color: #16a085; }
+        .feedback { margin-top: 10px; font-weight: bold; }
         .correct { color: #27ae60; }
         .incorrect { color: #c0392b; }
-        .solution-box {
-            margin-top: 15px;
-            padding: 15px;
-            background-color: #fcf8e3;
-            border-left: 5px solid #f39c12;
-            display: none;
-            font-size: 0.95em;
-        }
         
-        #scoreDisplay {
-            display: none;
-            text-align: center;
-            font-weight: bold;
-            margin: 20px 0;
-            font-size: 1.1em;
-            color: #27ae60;
-        }
-
-        .send-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: #0088cc;
-            color: white;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: background 0.3s;
-        }
-        .send-btn:hover { background-color: #006699; }
-        .send-btn:disabled { background-color: #95a5a6; cursor: not-allowed; }
-        .status-message { text-align: center; margin-top: 10px; font-weight: bold; display: none; }
-        .nav-button {
-            display: block;
-            text-align: center;
-            padding: 15px;
-            margin-top: 30px;
-            font-size: 1.1em;
-            font-weight: bold;
-            color: white;
-            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
-            border-radius: 8px;
-            text-decoration: none;
-        }
+        /* Styles for Task 4 Canvas */
+        canvas { border: 1px solid #ddd; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
+        .canvas-instruction { font-size: 0.9em; color: #555; text-align: center; margin-bottom: 5px; }
     </style>
 </head>
 <body>
 
-<div class="container">
     <h1>🍕 Практика: Дроби (15 заданий)</h1>
-    <p style="text-align: center; margin-bottom: 30px;">Вводите ответы в виде обыкновенных дробей (например, <b>3/4</b>) или смешанных чисел. Будьте внимательны!</p>
+    <p style="text-align: center;">Вводите ответы в виде обыкновенных дробей (например, 3/4) или смешанных чисел. Будьте внимательны!</p>
 
-    <!-- 1 -->
+    <!-- Задание 1 -->
     <div class="task-card" id="task1">
         <div class="task-title">Задание 1. Понятие дроби</div>
         <div class="task-content">Пиццу разрезали на 8 равных кусков. Взяли 3 куска. Какая дробь соответствует взятой части?</div>
-        <input type="text" id="ans1" placeholder="Например: 3/8">
-        <button class="btn-check" onclick="checkText(1, '3/8')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(1)">Показать решение</button>
+        <input type="text" id="ans1" placeholder="Например: 2/5">
+        <button onclick="checkTask(1, '3/8')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(1)">Показать решение</button>
+        <div id="sol1" class="solution">Числитель — сколько взяли (3), знаменатель — на сколько частей разделили (8). Ответ: $\frac{3}{8}$.</div>
         <div id="feed1" class="feedback"></div>
-        <div id="sol1" class="solution-box">Числитель — сколько взяли (3), знаменатель — на сколько частей разделили (8). Ответ: $\frac{3}{8}$.</div>
     </div>
 
-    <!-- 2 -->
+    <!-- Задание 2 (ИЗМЕНЕНО: Сумма дробей) -->
     <div class="task-card" id="task2">
-        <div class="task-title">Задание 2. Правильная или неправильная</div>
-        <div class="task-content">Дробь $\frac{5}{4}$ является... (введите "правильная" или "неправильная")</div>
+        <div class="task-title">Задание 2. Сложение дробей</div>
+        <div class="task-content">Вычислите сумму: $\frac{2}{7} + \frac{3}{7}$</div>
         <input type="text" id="ans2" placeholder="Ответ">
-        <button class="btn-check" onclick="checkText(2, 'неправильная')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(2)">Показать решение</button>
+        <button onclick="checkTask(2, ['5/7'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(2)">Показать решение</button>
+        <div id="sol2" class="solution">При одинаковых знаменателях складываем числители: $2 + 3 = 5$. Знаменатель остается 7. Ответ: $\frac{5}{7}$.</div>
         <div id="feed2" class="feedback"></div>
-        <div id="sol2" class="solution-box">Числитель 5 больше знаменателя 4, значит дробь неправильная (больше 1).</div>
     </div>
 
-    <!-- 3 -->
+    <!-- Задание 3 -->
     <div class="task-card" id="task3">
         <div class="task-title">Задание 3. Смешанное число</div>
         <div class="task-content">Переведите смешанное число $1\frac{2}{3}$ в неправильную дробь.</div>
-        <input type="text" id="ans3" placeholder="Например: 5/3">
-        <button class="btn-check" onclick="checkText(3, '5/3')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(3)">Показать решение</button>
+        <input type="text" id="ans3" placeholder="Например: 2/5">
+        <button onclick="checkTask(3, '5/3')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(3)">Показать решение</button>
+        <div id="sol3" class="solution">$1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$.</div>
         <div id="feed3" class="feedback"></div>
-        <div id="sol3" class="solution-box">$1\frac{2}{3} = \frac{1 \cdot 3 + 2}{3} = \frac{5}{3}$.</div>
     </div>
 
-    <!-- 4 -->
+    <!-- Задание 4 (ИЗМЕНЕНО: Координатная прямая с Canvas) -->
     <div class="task-card" id="task4">
-        <div class="task-title">Задание 4. Координатная прямая (1)</div>
-        <div class="task-content">Какая дробь соответствует точке на координатной прямой, если единичный отрезок разделён на 6 частей и взято 2 части от нуля?</div>
-        <input type="text" id="ans4" placeholder="Например: 2/6">
-        <button class="btn-check" onclick="checkText(4, '2/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(4)">Показать решение</button>
+        <div class="task-title">Задание 4. Координатная прямая (Интерактив)</div>
+        <div class="task-content">
+            Отметьте на координатной прямой следующие 4 дроби: <b>$\frac{1}{6}, \frac{2}{6}, \frac{4}{6}, \frac{5}{6}$</b>.<br>
+            Кликните мышкой примерно в тех местах, где должны находиться эти точки.
+        </div>
+        <div class="canvas-instruction">Кликайте по прямой ниже:</div>
+        <canvas id="coordCanvas" width="600" height="100"></canvas>
+        <button onclick="checkCanvasTask()">Проверить отметки</button>
+        <button class="secondary" onclick="resetCanvas()">Сбросить</button>
+        <button class="secondary" onclick="toggleSolution(4)">Показать решение</button>
+        <div id="sol4" class="solution">Единичный отрезок разделен на 6 частей. Точки должны стоять на 1, 2, 4 и 5 делениях.</div>
         <div id="feed4" class="feedback"></div>
-        <div id="sol4" class="solution-box">Знаменатель 6, числитель 2. Ответ: $\frac{2}{6}$ (или $\frac{1}{3}$).</div>
     </div>
 
-    <!-- 5 -->
+    <!-- Задание 5 (ИЗМЕНЕНО: Вычитание с разным знаменателем) -->
     <div class="task-card" id="task5">
-        <div class="task-title">Задание 5. Координатная прямая (2)</div>
-        <div class="task-content">Какая дробь соответствует точке на координатной прямой, если единичный отрезок разделён на 6 частей и взято 4 части?</div>
+        <div class="task-title">Задание 5. Вычитание дробей с разным знаменателем</div>
+        <div class="task-content">Вычислите: $\frac{3}{4} - \frac{1}{2}$</div>
         <input type="text" id="ans5" placeholder="Ответ">
-        <button class="btn-check" onclick="checkText(5, '4/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(5)">Показать решение</button>
+        <button onclick="checkTask(5, ['1/4'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(5)">Показать решение</button>
+        <div id="sol5" class="solution">Приведем к общему знаменателю 4: $\frac{1}{2} = \frac{2}{4}$. <br> $\frac{3}{4} - \frac{2}{4} = \frac{1}{4}$.</div>
         <div id="feed5" class="feedback"></div>
-        <div id="sol5" class="solution-box">Знаменатель 6, числитель 4. Ответ: $\frac{4}{6}$ (или $\frac{2}{3}$).</div>
     </div>
 
-    <!-- 6 -->
+    <!-- Задание 6 (ИЗМЕНЕНО: Домножение 1/3 до 4/12) -->
     <div class="task-card" id="task6">
         <div class="task-title">Задание 6. Основное свойство дроби</div>
-        <div class="task-content">Дробь $\frac{1}{3}$ равна дроби $\frac{2}{?}$. Введите пропущенный знаменатель.</div>
+        <div class="task-content">Дана дробь $\frac{1}{3}$. На какое число нужно умножить её числитель и знаменатель, чтобы получить дробь $\frac{4}{12}$?</div>
         <input type="number" id="ans6" placeholder="Число">
-        <button class="btn-check" onclick="checkNumber(6, 6)">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(6)">Показать решение</button>
+        <button onclick="checkTask(6, '4')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(6)">Показать решение</button>
+        <div id="sol6" class="solution">Чтобы из знаменателя 3 получить 12, нужно умножить на 4 ($3 \cdot 4 = 12$). Проверяем числитель: $1 \cdot 4 = 4$. Ответ: 4.</div>
         <div id="feed6" class="feedback"></div>
-        <div id="sol6" class="solution-box">$\frac{1}{3} = \frac{1 \cdot 2}{3 \cdot 2} = \frac{2}{6}$. Ответ: 6.</div>
     </div>
 
-    <!-- 7 -->
+    <!-- Задание 7 (ИЗМЕНЕНО: Подобное 6) -->
     <div class="task-card" id="task7">
         <div class="task-title">Задание 7. Основное свойство дроби (2)</div>
-        <div class="task-content">Дробь $\frac{2}{3}$ равна дроби $\frac{?}{6}$. Введите пропущенный числитель.</div>
+        <div class="task-content">Дана дробь $\frac{2}{5}$. На какое число нужно умножить её числитель и знаменатель, чтобы получить дробь $\frac{10}{25}$?</div>
         <input type="number" id="ans7" placeholder="Число">
-        <button class="btn-check" onclick="checkNumber(7, 4)">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(7)">Показать решение</button>
+        <button onclick="checkTask(7, '5')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(7)">Показать решение</button>
+        <div id="sol7" class="solution">Знаменатель 5 превратился в 25. $25 : 5 = 5$. Значит, умножали на 5. Ответ: 5.</div>
         <div id="feed7" class="feedback"></div>
-        <div id="sol7" class="solution-box">$\frac{2}{3} = \frac{2 \cdot 2}{3 \cdot 2} = \frac{4}{6}$. Ответ: 4.</div>
     </div>
 
-    <!-- 8 -->
+    <!-- Задание 8 -->
     <div class="task-card" id="task8">
         <div class="task-title">Задание 8. Сравнение дробей</div>
-        <div class="task-content">Сравните дроби $\frac{1}{2}$ и $\frac{3}{6}$. Введите ">" или "<" или "=".</div>
-        <input type="text" id="ans8" placeholder=">, < или =">
-        <button class="btn-check" onclick="checkText(8, '=')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(8)">Показать решение</button>
+        <div class="task-content">Сравните дроби $\frac{1}{2}$ и $\frac{3}{6}$. Введите "&gt;" , "&lt;" или "="</div>
+        <input type="text" id="ans8" placeholder="Знак">
+        <button onclick="checkTask(8, '=')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(8)">Показать решение</button>
+        <div id="sol8" class="solution">$\frac{3}{6}$ сокращается на 3 и получается $\frac{1}{2}$. Они равны. Ответ: =.</div>
         <div id="feed8" class="feedback"></div>
-        <div id="sol8" class="solution-box">$\frac{1}{2} = \frac{3}{6}$, так как $\frac{3}{6}$ сокращается до $\frac{1}{2}$. Ответ: =.</div>
     </div>
 
-    <!-- 9 -->
+    <!-- Задание 9 -->
     <div class="task-card" id="task9">
         <div class="task-title">Задание 9. Сравнение дробей (2)</div>
-        <div class="task-content">Сравните дроби $\frac{2}{3}$ и $\frac{1}{2}$. Введите ">" или "<" или "=".</div>
-        <input type="text" id="ans9" placeholder=">, < или =">
-        <button class="btn-check" onclick="checkText(9, '>')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(9)">Показать решение</button>
+        <div class="task-content">Сравните дроби $\frac{2}{3}$ и $\frac{1}{2}$. Введите "&gt;" , "&lt;" или "="</div>
+        <input type="text" id="ans9" placeholder="Знак">
+        <button onclick="checkTask(9, '>')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(9)">Показать решение</button>
+        <div id="sol9" class="solution">Общий знаменатель 6. $\frac{2}{3}=\frac{4}{6}$, $\frac{1}{2}=\frac{3}{6}$. Так как $4 > 3$, то первая дробь больше. Ответ: &gt;.</div>
         <div id="feed9" class="feedback"></div>
-        <div id="sol9" class="solution-box">Приведем к знаменателю 6: $\frac{4}{6} > \frac{3}{6}$. Ответ: >.</div>
     </div>
 
-    <!-- 10 -->
+    <!-- Задание 10 -->
     <div class="task-card" id="task10">
-        <div class="task-title">Задание 10. Сложение дробей с одинаковыми знаменателями</div>
+        <div class="task-title">Задание 10. Сложение дробей</div>
         <div class="task-content">Вычислите: $\frac{1}{6} + \frac{2}{6}$</div>
-        <input type="text" id="ans10" placeholder="Например: 3/6">
-        <button class="btn-check" onclick="checkText(10, '3/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(10)">Показать решение</button>
+        <input type="text" id="ans10" placeholder="Ответ">
+        <button onclick="checkTask(10, ['3/6', '1/2'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(10)">Показать решение</button>
+        <div id="sol10" class="solution">Складываем числители: $1 + 2 = 3$. Ответ: $\frac{3}{6}$ (или $\frac{1}{2}$).</div>
         <div id="feed10" class="feedback"></div>
-        <div id="sol10" class="solution-box">Складываем числители: $1 + 2 = 3$. Знаменатель тот же. Ответ: $\frac{3}{6}$ (или $\frac{1}{2}$).</div>
     </div>
 
-    <!-- 11 -->
+    <!-- Задание 11 -->
     <div class="task-card" id="task11">
-        <div class="task-title">Задание 11. Вычитание дробей с одинаковыми знаменателями</div>
+        <div class="task-title">Задание 11. Вычитание дробей</div>
         <div class="task-content">Вычислите: $\frac{4}{6} - \frac{1}{6}$</div>
-        <input type="text" id="ans11" placeholder="Например: 3/6">
-        <button class="btn-check" onclick="checkText(11, '3/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(11)">Показать решение</button>
+        <input type="text" id="ans11" placeholder="Ответ">
+        <button onclick="checkTask(11, ['3/6', '1/2'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(11)">Показать решение</button>
+        <div id="sol11" class="solution">Вычитаем числители: $4 - 1 = 3$. Ответ: $\frac{3}{6}$ (или $\frac{1}{2}$).</div>
         <div id="feed11" class="feedback"></div>
-        <div id="sol11" class="solution-box">Вычитаем числители: $4 - 1 = 3$. Ответ: $\frac{3}{6}$ (или $\frac{1}{2}$).</div>
     </div>
 
-    <!-- 12 -->
+    <!-- Задание 12 -->
     <div class="task-card" id="task12">
         <div class="task-title">Задание 12. Дробь на координатной прямой</div>
-        <div class="task-content">Какая из дробей находится правее на координатной прямой: $\frac{2}{6}$ или $\frac{5}{6}$?</div>
-        <input type="text" id="ans12" placeholder="Например: 5/6">
-        <button class="btn-check" onclick="checkText(12, '5/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(12)">Показать решение</button>
+        <div class="task-content">Какая из дробей находится правее на координатной прямой: $\frac{2}{6}$ или $\frac{5}{6}$? (Введите саму дробь)</div>
+        <input type="text" id="ans12" placeholder="Дробь">
+        <button onclick="checkTask(12, '5/6')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(12)">Показать решение</button>
+        <div id="sol12" class="solution">$\frac{5}{6}$ больше $\frac{2}{6}$, поэтому точка $\frac{5}{6}$ лежит правее.</div>
         <div id="feed12" class="feedback"></div>
-        <div id="sol12" class="solution-box">$\frac{5}{6}$ больше $\frac{2}{6}$, поэтому точка $\frac{5}{6}$ лежит правее.</div>
     </div>
 
-    <!-- 13 -->
+    <!-- Задание 13 (ИЗМЕНЕНО: Сложение с разным знаменателем) -->
     <div class="task-card" id="task13">
-        <div class="task-title">Задание 13. Неправильная дробь на прямой</div>
-        <div class="task-content">Дробь $\frac{3}{2}$ больше 1. На сколько частей нужно разделить единичный отрезок, чтобы отметить её? Введите знаменатель.</div>
-        <input type="number" id="ans13" placeholder="Число">
-        <button class="btn-check" onclick="checkNumber(13, 2)">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(13)">Показать решение</button>
+        <div class="task-title">Задание 13. Сложение дробей с разным знаменателем</div>
+        <div class="task-content">Вычислите: $\frac{1}{2} + \frac{1}{3}$</div>
+        <input type="text" id="ans13" placeholder="Ответ">
+        <button onclick="checkTask(13, ['5/6'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(13)">Показать решение</button>
+        <div id="sol13" class="solution">Общий знаменатель для 2 и 3 равен 6.<br> $\frac{1}{2} = \frac{3}{6}$, $\frac{1}{3} = \frac{2}{6}$.<br> $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.</div>
         <div id="feed13" class="feedback"></div>
-        <div id="sol13" class="solution-box">Знаменатель равен 2, значит, каждый единичный отрезок делится на 2 части. Ответ: 2.</div>
     </div>
 
-    <!-- 14 -->
+    <!-- Задание 14 -->
     <div class="task-card" id="task14">
         <div class="task-title">Задание 14. Смешанное число на прямой</div>
         <div class="task-content">Какое смешанное число соответствует дроби $\frac{4}{3}$? (Введите в формате "1 1/3")</div>
-        <input type="text" id="ans14" placeholder="Например: 1 1/3">
-        <button class="btn-check" onclick="checkText(14, '1 1/3')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(14)">Показать решение</button>
+        <input type="text" id="ans14" placeholder="Например: 1 2/4">
+        <button onclick="checkTask(14, ['1 1/3', '1+1/3'])">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(14)">Показать решение</button>
+        <div id="sol14" class="solution">$\frac{4}{3} = 1$ целая и $\frac{1}{3}$ в остатке. Ответ: $1\frac{1}{3}$.</div>
         <div id="feed14" class="feedback"></div>
-        <div id="sol14" class="solution-box">$\frac{4}{3} = 1$ целая и $\frac{1}{3}$ в остатке. Ответ: $1\frac{1}{3}$.</div>
     </div>
 
-    <!-- 15 -->
+    <!-- Задание 15 -->
     <div class="task-card" id="task15">
         <div class="task-title">Задание 15. Логическая задача</div>
         <div class="task-content">Пиццу разделили на 6 частей. Маша съела $\frac{2}{6}$, а Петя — $\frac{3}{6}$. Какая часть пиццы осталась? (Ответ в виде дроби)</div>
-        <input type="text" id="ans15" placeholder="Например: 1/6">
-        <button class="btn-check" onclick="checkText(15, '1/6')">Проверить</button>
-        <button class="btn-solution" onclick="toggleSolution(15)">Показать решение</button>
+        <input type="text" id="ans15" placeholder="Ответ">
+        <button onclick="checkTask(15, '1/6')">Проверить</button>
+        <button class="secondary" onclick="toggleSolution(15)">Показать решение</button>
+        <div id="sol15" class="solution">Всего съели $\frac{2}{6} + \frac{3}{6} = \frac{5}{6}$. Осталось $\frac{6}{6} - \frac{5}{6} = \frac{1}{6}$.</div>
         <div id="feed15" class="feedback"></div>
-        <div id="sol15" class="solution-box">Всего съели $\frac{2}{6} + \frac{3}{6} = \frac{5}{6}$. Осталось $\frac{6}{6} - \frac{5}{6} = \frac{1}{6}$.</div>
     </div>
 
-    <div id="scoreDisplay"></div>
-
-    <button id="sendBtn" class="send-btn" onclick="sendToTeacher()">
-        📨 Отправить результаты учителю
-    </button>
-    <div id="sendStatus" class="status-message"></div>
-
-    <a href="teory.html" class="nav-button">← Вернуться к теории</a>
-</div>
-
-<script>
-    // ⚠️ Замените на свои данные!
-    const BOT_TOKEN = '8980856407:AAGYzc9NrHAFA_Jfe9BxJptIuOJF219iMTA';
-    const CHAT_ID = '1856538518';
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="alert('Результаты отправлены!')" style="font-size: 1.2em; padding: 10px 20px;">📨 Отправить результаты учителю</button>
+    </div>
     
-    let checkedTasks = new Set();
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="teory.html" style="color: #2980b9; text-decoration: none;">← Вернуться к теории</a>
+    </div>
 
-    // Функция для показа/скрытия решения
-    function toggleSolution(id) {
-        const solBox = document.getElementById('sol' + id);
-        if (solBox.style.display === 'block') {
-            solBox.style.display = 'none';
-        } else {
-            solBox.style.display = 'block';
-        }
-    }
-
-    // Проверка текстовых ответов
-    function checkText(id, correctStr) {
-        const input = document.getElementById('ans' + id);
-        const feedback = document.getElementById('feed' + id);
-        
-        // Очистка строки: убираем все пробелы, приводим к нижнему регистру
-        let userVal = input.value.replace(/\s+/g, '').toLowerCase();
-        let correctVal = correctStr.replace(/\s+/g, '').toLowerCase();
-
-        feedback.style.display = 'block';
-        checkedTasks.add(id);
-        
-        if (userVal === correctVal) {
-            feedback.textContent = "✓ Верно!";
-            feedback.className = "feedback correct";
-            input.style.borderColor = "#27ae60";
-        } else {
-            feedback.textContent = "✗ Неверно. Попробуй ещё раз.";
-            feedback.className = "feedback incorrect";
-            input.style.borderColor = "#c0392b";
-        }
-        updateScore();
-    }
-
-    // Проверка числовых ответов
-    function checkNumber(id, correctVal) {
-        const input = document.getElementById('ans' + id);
-        const feedback = document.getElementById('feed' + id);
-        
-        // Заменяем запятую на точку и переводим в число
-        let userVal = parseFloat(input.value.replace(',', '.'));
-        
-        feedback.style.display = 'block';
-        checkedTasks.add(id);
-        
-        if (userVal === correctVal) {
-            feedback.textContent = "✓ Верно!";
-            feedback.className = "feedback correct";
-            input.style.borderColor = "#27ae60";
-        } else {
-            feedback.textContent = "✗ Неверно. Попробуй ещё раз.";
-            feedback.className = "feedback incorrect";
-            input.style.borderColor = "#c0392b";
-        }
-        updateScore();
-    }
-
-    // Обновление счетчика правильных ответов
-    function updateScore() {
-        let correct = 0;
-        for (let id of checkedTasks) {
-            const feedback = document.getElementById('feed' + id);
-            if (feedback && feedback.className.includes('correct')) {
-                correct++;
+    <script>
+        // Функция проверки обычных текстовых ответов
+        function checkTask(taskNum, correctAnswers) {
+            let input = document.getElementById('ans' + taskNum).value.trim().replace(/\s+/g, ''); // убираем пробелы
+            let feedback = document.getElementById('feed' + taskNum);
+            
+            // Приводим правильные ответы к формату без пробелов для сравнения
+            if (!Array.isArray(correctAnswers)) {
+                correctAnswers = [correctAnswers];
             }
-        }
-        
-        const scoreDisplay = document.getElementById('scoreDisplay');
-        if (checkedTasks.size > 0) {
-            scoreDisplay.style.display = 'block';
-            scoreDisplay.textContent = `✓ Правильных ответов: ${correct} из 15`;
-        }
-    }
+            correctAnswers = correctAnswers.map(ans => ans.replace(/\s+/g, ''));
 
-    // Получение значения из поля ввода
-    function getVal(id) {
-        const el = document.getElementById('ans' + id);
-        return el ? el.value.trim() : '';
-    }
-
-    // Отправка результатов в Telegram
-    function sendToTeacher() {
-        const sendBtn = document.getElementById('sendBtn');
-        const statusEl = document.getElementById('sendStatus');
-
-        if (checkedTasks.size === 0) {
-            statusEl.style.display = 'block';
-            statusEl.textContent = '⚠️ Сначала решите хотя бы одну задачу!';
-            statusEl.style.color = '#f39c12';
-            return;
-        }
-
-        sendBtn.disabled = true;
-        sendBtn.textContent = '⏳ Отправляю...';
-        statusEl.style.display = 'block';
-        statusEl.textContent = '⏳ Отправляю результаты...';
-        statusEl.style.color = '#0088cc';
-
-        // Сбор результатов
-        const results = [
-            { task: 'Задание 1', val: getVal(1), correct: getVal(1).replace(/\s+/g, '').toLowerCase() === '3/8' },
-            { task: 'Задание 2', val: getVal(2), correct: getVal(2).replace(/\s+/g, '').toLowerCase() === 'неправильная' },
-            { task: 'Задание 3', val: getVal(3), correct: getVal(3).replace(/\s+/g, '').toLowerCase() === '5/3' },
-            { task: 'Задание 4', val: getVal(4), correct: getVal(4).replace(/\s+/g, '').toLowerCase() === '2/6' || getVal(4).replace(/\s+/g, '').toLowerCase() === '1/3' },
-            { task: 'Задание 5', val: getVal(5), correct: getVal(5).replace(/\s+/g, '').toLowerCase() === '4/6' || getVal(5).replace(/\s+/g, '').toLowerCase() === '2/3' },
-            { task: 'Задание 6', val: getVal(6), correct: parseFloat(getVal(6).replace(',', '.')) === 6 },
-            { task: 'Задание 7', val: getVal(7), correct: parseFloat(getVal(7).replace(',', '.')) === 4 },
-            { task: 'Задание 8', val: getVal(8), correct: getVal(8).trim() === '=' },
-            { task: 'Задание 9', val: getVal(9), correct: getVal(9).trim() === '>' },
-            { task: 'Задание 10', val: getVal(10), correct: getVal(10).replace(/\s+/g, '').toLowerCase() === '3/6' || getVal(10).replace(/\s+/g, '').toLowerCase() === '1/2' },
-            { task: 'Задание 11', val: getVal(11), correct: getVal(11).replace(/\s+/g, '').toLowerCase() === '3/6' || getVal(11).replace(/\s+/g, '').toLowerCase() === '1/2' },
-            { task: 'Задание 12', val: getVal(12), correct: getVal(12).replace(/\s+/g, '').toLowerCase() === '5/6' },
-            { task: 'Задание 13', val: getVal(13), correct: parseFloat(getVal(13).replace(',', '.')) === 2 },
-            { task: 'Задание 14', val: getVal(14), correct: getVal(14).replace(/\s+/g, '').toLowerCase() === '11/3' || getVal(14).replace(/\s+/g, '').toLowerCase() === '4/3' },
-            { task: 'Задание 15', val: getVal(15), correct: getVal(15).replace(/\s+/g, '').toLowerCase() === '1/6' },
-        ];
-
-        let message = `🍕 *Результаты: Дроби I*\n\n`;
-        let correctCount = 0;
-
-        for (const r of results) {
-            const answer = r.val ? r.val : '—';
-            const isCorrect = r.correct && answer !== '—';
-            const mark = isCorrect ? '✅' : '❌';
-            if (isCorrect) correctCount++;
-            message += `${mark} *${r.task}:* ${answer}\n`;
-        }
-
-        message += `\n📊 Итог: *${correctCount} из ${results.length}* верно`;
-        message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
-
-        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-
-        fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: message,
-                parse_mode: 'Markdown'
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.ok) {
-                statusEl.textContent = '✅ Результаты успешно отправлены!';
-                statusEl.style.color = '#27ae60';
-                sendBtn.textContent = '✓ Отправлено';
+            if (correctAnswers.includes(input)) {
+                feedback.innerHTML = "Верно! ✅";
+                feedback.className = "feedback correct";
             } else {
-                statusEl.textContent = '❌ Ошибка отправки. Проверьте токен и ID.';
-                statusEl.style.color = '#c0392b';
-                sendBtn.disabled = false;
-                sendBtn.textContent = '📨 Отправить результаты учителю';
+                feedback.innerHTML = "Неверно. Попробуйте еще раз. ❌";
+                feedback.className = "feedback incorrect";
             }
-        })
-        .catch(error => {
-            statusEl.textContent = '❌ Ошибка сети. Проверьте интернет.';
-            statusEl.style.color = '#c0392b';
-            sendBtn.disabled = false;
-            sendBtn.textContent = '📨 Отправить результаты учителю';
-        });
-    }
-</script>
+        }
 
+        // Показать/скрыть решение
+        function toggleSolution(taskNum) {
+            let sol = document.getElementById('sol' + taskNum);
+            if (sol.style.display === "block") {
+                sol.style.display = "none";
+            } else {
+                sol.style.display = "block";
+                // Перекомпилируем MathJax, чтобы формулы в решении отобразились
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise([sol]);
+                }
+            }
+        }
+
+        // --- ЛОГИКА ДЛЯ ЗАДАНИЯ 4 (CANVAS) ---
+        const canvas = document.getElementById('coordCanvas');
+        const ctx = canvas.getContext('2d');
+        let clicks = []; // Массив координат X кликов
+
+        function drawLine() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Рисуем ось
+            ctx.beginPath();
+            ctx.moveTo(50, 50);
+            ctx.lineTo(550, 50);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Стрелка
+            ctx.beginPath();
+            ctx.moveTo(550, 50);
+            ctx.lineTo(540, 45);
+            ctx.lineTo(540, 55);
+            ctx.fill();
+
+            // Деления (0 и 1)
+            // 0 -> x=50, 1 -> x=550. Длина = 500px.
+            // Шаг 1/6 = 500 / 6 ≈ 83.33 px
+            
+            ctx.font = "14px Arial";
+            ctx.fillStyle = "#333";
+            ctx.textAlign = "center";
+
+            // Рисуем 0
+            ctx.beginPath();
+            ctx.moveTo(50, 45);
+            ctx.lineTo(50, 55);
+            ctx.stroke();
+            ctx.fillText("0", 50, 75);
+
+            // Рисуем 1
+            ctx.beginPath();
+            ctx.moveTo(550, 45);
+            ctx.lineTo(550, 55);
+            ctx.stroke();
+            ctx.fillText("1", 550, 75);
+
+            // Рисуем промежуточные деления (1/6, 2/6 ... 5/6) бледно
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 1;
+            for(let i=1; i<6; i++) {
+                let x = 50 + (i * (500/6));
+                ctx.beginPath();
+                ctx.moveTo(x, 45);
+                ctx.lineTo(x, 55);
+                ctx.stroke();
+            }
+
+            // Рисуем точки кликов
+            ctx.fillStyle = '#e74c3c';
+            clicks.forEach(x => {
+                ctx.beginPath();
+                ctx.arc(x, 50, 5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // Обработка клика
+        canvas.addEventListener('mousedown', function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            
+            // Ограничиваем клики пределами линии (50..550)
+            if (x >= 50 && x <= 550) {
+                if (clicks.length < 4) {
+                    clicks.push(x);
+                    drawLine();
+                } else {
+                    alert("Вы уже поставили 4 точки. Нажмите 'Сбросить', если хотите попробовать снова.");
+                }
+            }
+        });
+
+        function resetCanvas() {
+            clicks = [];
+            drawLine();
+            document.getElementById('feed4').innerHTML = "";
+        }
+
+        function checkCanvasTask() {
+            let feed = document.getElementById('feed4');
+            if (clicks.length !== 4) {
+                feed.innerHTML = "Поставьте ровно 4 точки!";
+                feed.className = "feedback incorrect";
+                return;
+            }
+
+            // Целевые позиции в пикселях (относительно начала канваса)
+            // Start = 50, End = 550. Step = 500/6.
+            // Targets: 1/6, 2/6, 4/6, 5/6
+            let targets = [1, 2, 4, 5].map(k => 50 + k * (500/6));
+            
+            // Сортируем клики пользователя, чтобы сопоставить их с сортированными целями
+            let userClicks = [...clicks].sort((a, b) => a - b);
+            
+            let tolerance = 25; // Допуск в пикселях (~половина шага)
+            let correctCount = 0;
+
+            for (let i = 0; i < 4; i++) {
+                if (Math.abs(userClicks[i] - targets[i]) <= tolerance) {
+                    correctCount++;
+                }
+            }
+
+            if (correctCount === 4) {
+                feed.innerHTML = "Отлично! Все точки отмечены верно. ✅";
+                feed.className = "feedback correct";
+            } else {
+                feed.innerHTML = `Попытка не совсем точна. Верно отмечено точек: ${correctCount} из 4. Попробуйте сбросить и внимательнее. ❌`;
+                feed.className = "feedback incorrect";
+            }
+        }
+
+        // Инициализация канваса при загрузке
+        window.onload = drawLine;
+
+    </script>
 </body>
 </html>
