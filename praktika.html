@@ -31,7 +31,7 @@
         .feedback { margin-top: 10px; font-weight: bold; }
         .correct { color: #27ae60; }
         .incorrect { color: #c0392b; }
-        canvas { border: 1px solid #999; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
+        canvas { border: 2px solid #000; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
         .canvas-instruction { font-size: 0.9em; color: #555; text-align: center; margin-bottom: 5px; }
         #sendStatus { margin-top: 15px; padding: 12px; border-radius: 5px; font-weight: bold; display: none; text-align: center; }
     </style>
@@ -328,7 +328,6 @@
                 ctx.moveTo(x, 42);
                 ctx.lineTo(x, 58);
                 ctx.stroke();
-                // Подписи убраны — ученик сам расставляет точки
             }
 
             // Точки пользователя
@@ -393,7 +392,7 @@
 
         window.onload = drawLine;
 
-        // ================= ОТПРАВКА В TELEGRAM (как в вашем примере) =================
+        // ================= ОТПРАВКА В TELEGRAM =================
         
         function sendToTeacher() {
             const sendBtn = document.getElementById('sendBtn');
@@ -409,8 +408,8 @@
             const results = [];
             for (let i = 1; i <= 15; i++) {
                 if (i === 4) {
-                    let canvasAns = canvasTaskResult === 'correct' ? '✅ верно' : 
-                                    canvasTaskResult === 'incorrect' ? '❌ неверно' : '— не выполнено';
+                    let canvasAns = canvasTaskResult === 'correct' ? 'верно' : 
+                                    canvasTaskResult === 'incorrect' ? 'неверно' : 'не выполнено';
                     results.push({ task: 'Задание 4', val: canvasAns });
                 } else {
                     const input = document.getElementById('ans' + i);
@@ -421,12 +420,10 @@
 
             // Подсчёт правильных
             let correctCount = 0;
-            let message = `📚 *Результаты практики: Дроби*\n\n`;
+            let message = `📚 Результаты практики: Дроби\n\n`;
 
             for (const r of results) {
                 const answer = r.val ? r.val.trim() : '—';
-                
-                // Проверяем правильность
                 let isCorrect = false;
                 if (r.task === 'Задание 4') {
                     isCorrect = canvasTaskResult === 'correct';
@@ -436,46 +433,81 @@
                     const correctList = correctAnswers[taskNum].map(a => a.replace(/\s+/g, ''));
                     isCorrect = correctList.includes(userAns);
                 }
-
                 const mark = isCorrect ? '✅' : '❌';
                 if (isCorrect) correctCount++;
-                message += `${mark} *${r.task}:* ${answer}\n`;
+                message += `${mark} ${r.task}: ${answer}\n`;
             }
 
-            message += `\n📊 Итог: *${correctCount} из 15* верно`;
+            message += `\n📊 Итог: ${correctCount} из 15 верно`;
             message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
 
-            // Отправка через corsproxy (как в вашем примере)
-            const url = `https://corsproxy.io/?${encodeURIComponent(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`)}`;
+            // Формируем URL Telegram API
+            const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            const body = JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            });
 
-            fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: CHAT_ID,
-                    text: message,
-                    parse_mode: 'Markdown'
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.ok) {
-                    statusEl.textContent = '✅ Результаты успешно отправлены!';
-                    statusEl.style.color = '#27ae60';
-                    sendBtn.textContent = '✓ Отправлено';
-                } else {
-                    statusEl.textContent = '❌ Ошибка отправки. Проверь токен и ID.';
+            // Пробуем несколько способов отправки
+            const proxies = [
+                url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+                url => url // прямая отправка
+            ];
+
+            let proxyIndex = 0;
+
+            function trySend() {
+                if (proxyIndex >= proxies.length) {
+                    statusEl.textContent = '❌ Не удалось отправить. Проверьте интернет и напишите боту /start в Telegram.';
                     statusEl.style.color = '#c0392b';
                     sendBtn.disabled = false;
                     sendBtn.textContent = '📨 Отправить результаты учителю';
+                    return;
                 }
-            })
-            .catch(error => {
-                statusEl.textContent = '❌ Ошибка сети. Проверь интернет.';
-                statusEl.style.color = '#c0392b';
-                sendBtn.disabled = false;
-                sendBtn.textContent = '📨 Отправить результаты учителю';
-            });
+
+                const proxyUrl = proxies[proxyIndex](telegramUrl);
+                console.log('Попытка отправки через:', proxyUrl);
+
+                fetch(proxyUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: body
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Telegram response:', data);
+                    if (data.ok) {
+                        statusEl.textContent = '✅ Результаты успешно отправлены!';
+                        statusEl.style.color = '#27ae60';
+                        sendBtn.textContent = '✓ Отправлено';
+                    } else {
+                        const errorMsg = data.description || 'неизвестная ошибка';
+                        console.error('Telegram error:', errorMsg);
+                        
+                        if (errorMsg.includes('chat not found') || errorMsg.includes('blocked')) {
+                            statusEl.textContent = `❌ Бот не может писать вам. Напишите боту /start в Telegram. (Ошибка: ${errorMsg})`;
+                        } else if (errorMsg.includes('Unauthorized')) {
+                            statusEl.textContent = `❌ Неверный токен бота. (Ошибка: ${errorMsg})`;
+                        } else if (errorMsg.includes('Bad Request')) {
+                            statusEl.textContent = `❌ Неверный Chat ID. (Ошибка: ${errorMsg})`;
+                        } else {
+                            statusEl.textContent = `❌ Ошибка: ${errorMsg}`;
+                        }
+                        statusEl.style.color = '#c0392b';
+                        sendBtn.disabled = false;
+                        sendBtn.textContent = '📨 Отправить результаты учителю';
+                    }
+                })
+                .catch(error => {
+                    console.log(`Proxy ${proxyIndex} failed, trying next...`, error);
+                    proxyIndex++;
+                    trySend();
+                });
+            }
+
+            trySend();
         }
     </script>
 </body>
