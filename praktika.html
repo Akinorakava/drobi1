@@ -26,22 +26,14 @@
         button:hover { background-color: #219150; }
         button.secondary { background-color: #7f8c8d; }
         button.secondary:hover { background-color: #616a6b; }
+        button:disabled { background-color: #95a5a6; cursor: not-allowed; }
         .solution { display: none; margin-top: 10px; padding: 10px; background-color: #e8f6f3; border-left: 4px solid #1abc9c; color: #16a085; }
         .feedback { margin-top: 10px; font-weight: bold; }
         .correct { color: #27ae60; }
         .incorrect { color: #c0392b; }
         canvas { border: 1px solid #999; background: #fff; display: block; margin: 10px auto; cursor: crosshair; }
         .canvas-instruction { font-size: 0.9em; color: #555; text-align: center; margin-bottom: 5px; }
-        
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
-        .modal { background: white; padding: 25px; border-radius: 10px; max-width: 400px; width: 90%; text-align: center; }
-        .modal h3 { margin-top: 0; color: #2c3e50; }
-        .modal input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
-        .status-msg { margin-top: 15px; padding: 10px; border-radius: 5px; font-weight: bold; }
-        .status-success { background: #d4edda; color: #155724; }
-        .status-error { background: #f8d7da; color: #721c24; }
-        .status-loading { background: #fff3cd; color: #856404; }
+        #sendStatus { margin-top: 15px; padding: 12px; border-radius: 5px; font-weight: bold; display: none; text-align: center; }
     </style>
 </head>
 <body>
@@ -90,7 +82,7 @@
             Кликните мышкой примерно в тех местах, где должны находиться эти точки.
         </div>
         <div class="canvas-instruction">Кликайте по прямой ниже:</div>
-        <canvas id="coordCanvas" width="600" height="110"></canvas>
+        <canvas id="coordCanvas" width="600" height="100"></canvas>
         <button onclick="checkCanvasTask()">Проверить отметки</button>
         <button class="secondary" onclick="resetCanvas()">Сбросить</button>
         <button class="secondary" onclick="toggleSolution(4)">Показать решение</button>
@@ -220,25 +212,12 @@
     </div>
 
     <div style="text-align: center; margin-top: 30px;">
-        <button onclick="openSendModal()" style="font-size: 1.2em; padding: 10px 20px;">📨 Отправить результаты учителю</button>
+        <button id="sendBtn" onclick="sendToTeacher()" style="font-size: 1.2em; padding: 10px 20px;">📨 Отправить результаты учителю</button>
+        <div id="sendStatus"></div>
     </div>
     
     <div style="text-align: center; margin-top: 20px;">
         <a href="teory.html" style="color: #2980b9; text-decoration: none;">← Вернуться к теории</a>
-    </div>
-
-    <!-- Модальное окно -->
-    <div class="modal-overlay" id="sendModal">
-        <div class="modal">
-            <h3>📨 Отправка результатов</h3>
-            <p>Введите ваше имя (Фамилия Имя):</p>
-            <input type="text" id="studentName" placeholder="Иванов Иван">
-            <div class="modal-buttons">
-                <button onclick="sendToTelegram()">Отправить</button>
-                <button class="secondary" onclick="closeSendModal()">Отмена</button>
-            </div>
-            <div id="sendStatus" class="status-msg" style="display:none;"></div>
-        </div>
     </div>
 
     <script>
@@ -295,7 +274,7 @@
             }
         }
 
-        // --- ЗАДАНИЕ 4 (CANVAS) — ЧЁРНЫЕ ГРАНИЦЫ ---
+        // --- ЗАДАНИЕ 4 (CANVAS) ---
         const canvas = document.getElementById('coordCanvas');
         const ctx = canvas.getContext('2d');
         let clicks = [];
@@ -311,7 +290,7 @@
             ctx.lineWidth = 3;
             ctx.stroke();
 
-            // Стрелка — чёрная
+            // Стрелка
             ctx.beginPath();
             ctx.moveTo(550, 50);
             ctx.lineTo(540, 45);
@@ -324,7 +303,7 @@
             ctx.fillStyle = "#000000";
             ctx.textAlign = "center";
 
-            // 0 — чёрный длинный штрих
+            // 0
             ctx.beginPath();
             ctx.moveTo(50, 40);
             ctx.lineTo(50, 60);
@@ -333,14 +312,14 @@
             ctx.stroke();
             ctx.fillText("0", 50, 78);
 
-            // 1 — чёрный длинный штрих
+            // 1
             ctx.beginPath();
             ctx.moveTo(550, 40);
             ctx.lineTo(550, 60);
             ctx.stroke();
             ctx.fillText("1", 550, 78);
 
-            // Промежуточные деления — ЧЁРНЫЕ, хорошо видны
+            // Промежуточные деления — ЧЁРНЫЕ, БЕЗ ПОДПИСЕЙ
             ctx.strokeStyle = '#000000';
             ctx.lineWidth = 2;
             for(let i = 1; i < 6; i++) {
@@ -349,14 +328,10 @@
                 ctx.moveTo(x, 42);
                 ctx.lineTo(x, 58);
                 ctx.stroke();
-                
-                // Подписи делений
-                ctx.fillStyle = "#000000";
-                ctx.font = "12px Arial";
-                ctx.fillText(i + "/6", x, 95);
+                // Подписи убраны — ученик сам расставляет точки
             }
 
-            // Точки пользователя — крупные красные
+            // Точки пользователя
             ctx.fillStyle = '#e74c3c';
             clicks.forEach(x => {
                 ctx.beginPath();
@@ -418,112 +393,89 @@
 
         window.onload = drawLine;
 
-        // ================= ОТПРАВКА В TELEGRAM =================
+        // ================= ОТПРАВКА В TELEGRAM (как в вашем примере) =================
         
-        function openSendModal() {
-            document.getElementById('sendModal').style.display = 'flex';
-            document.getElementById('sendStatus').style.display = 'none';
-            document.getElementById('studentName').value = localStorage.getItem('studentName') || '';
-        }
+        function sendToTeacher() {
+            const sendBtn = document.getElementById('sendBtn');
+            const statusEl = document.getElementById('sendStatus');
 
-        function closeSendModal() {
-            document.getElementById('sendModal').style.display = 'none';
-        }
+            sendBtn.disabled = true;
+            sendBtn.textContent = '⏳ Отправляю...';
+            statusEl.style.display = 'block';
+            statusEl.textContent = '⏳ Отправляю результаты...';
+            statusEl.style.color = '#0088cc';
 
-        function showStatus(message, type) {
-            const status = document.getElementById('sendStatus');
-            status.innerHTML = message;
-            status.className = 'status-msg status-' + type;
-            status.style.display = 'block';
-        }
-
-        function collectAnswers() {
+            // Собираем все ответы
             const results = [];
             for (let i = 1; i <= 15; i++) {
                 if (i === 4) {
                     let canvasAns = canvasTaskResult === 'correct' ? '✅ верно' : 
                                     canvasTaskResult === 'incorrect' ? '❌ неверно' : '— не выполнено';
-                    results.push({ num: i, answer: canvasAns });
+                    results.push({ task: 'Задание 4', val: canvasAns });
                 } else {
                     const input = document.getElementById('ans' + i);
                     const userAnswer = input ? input.value.trim() : '';
-                    results.push({ num: i, answer: userAnswer || '— не выполнено' });
+                    results.push({ task: 'Задание ' + i, val: userAnswer || '—' });
                 }
             }
-            return results;
-        }
 
-        function countCorrect(answers) {
-            let correct = 0;
-            answers.forEach(item => {
-                if (item.num === 4) {
-                    if (canvasTaskResult === 'correct') correct++;
+            // Подсчёт правильных
+            let correctCount = 0;
+            let message = `📚 *Результаты практики: Дроби*\n\n`;
+
+            for (const r of results) {
+                const answer = r.val ? r.val.trim() : '—';
+                
+                // Проверяем правильность
+                let isCorrect = false;
+                if (r.task === 'Задание 4') {
+                    isCorrect = canvasTaskResult === 'correct';
                 } else {
-                    const userAns = item.answer.replace(/\s+/g, '');
-                    const correctList = correctAnswers[item.num].map(a => a.replace(/\s+/g, ''));
-                    if (correctList.includes(userAns)) correct++;
+                    const taskNum = parseInt(r.task.replace('Задание ', ''));
+                    const userAns = answer.replace(/\s+/g, '');
+                    const correctList = correctAnswers[taskNum].map(a => a.replace(/\s+/g, ''));
+                    isCorrect = correctList.includes(userAns);
                 }
-            });
-            return correct;
-        }
 
-        function buildMessage(studentName, answers, correctCount) {
-            const now = new Date();
-            const dateStr = now.toLocaleString('ru-RU');
-            
-            let msg = `📚 *Результаты практики: Дроби*\n`;
-            msg += `👤 Ученик: *${studentName}*\n`;
-            msg += `📅 Дата: ${dateStr}\n`;
-            msg += `🏆 Правильных ответов: *${correctCount} из 15*\n\n`;
-            msg += `📝 *Ответы по заданиям:*\n`;
-            
-            answers.forEach(item => {
-                msg += `Задание ${item.num}: ${item.answer}\n`;
-            });
-            
-            return msg;
-        }
-
-        async function sendToTelegram() {
-            const studentName = document.getElementById('studentName').value.trim();
-            
-            if (!studentName) {
-                showStatus('⚠️ Пожалуйста, введите ваше имя!', 'error');
-                return;
+                const mark = isCorrect ? '✅' : '❌';
+                if (isCorrect) correctCount++;
+                message += `${mark} *${r.task}:* ${answer}\n`;
             }
 
-            localStorage.setItem('studentName', studentName);
-            showStatus('⏳ Отправка...', 'loading');
+            message += `\n📊 Итог: *${correctCount} из 15* верно`;
+            message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
 
-            const answers = collectAnswers();
-            const correctCount = countCorrect(answers);
-            const message = buildMessage(studentName, answers, correctCount);
+            // Отправка через corsproxy (как в вашем примере)
+            const url = `https://corsproxy.io/?${encodeURIComponent(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`)}`;
 
-            try {
-                const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: CHAT_ID,
-                        text: message,
-                        parse_mode: 'Markdown'
-                    })
-                });
-
-                const data = await response.json();
-
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
                 if (data.ok) {
-                    showStatus('✅ Результаты успешно отправлены!', 'success');
-                    setTimeout(() => closeSendModal(), 2500);
+                    statusEl.textContent = '✅ Результаты успешно отправлены!';
+                    statusEl.style.color = '#27ae60';
+                    sendBtn.textContent = '✓ Отправлено';
                 } else {
-                    console.error('Telegram API error:', data);
-                    showStatus(`❌ Ошибка: ${data.description || 'неизвестная'}`, 'error');
+                    statusEl.textContent = '❌ Ошибка отправки. Проверь токен и ID.';
+                    statusEl.style.color = '#c0392b';
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = '📨 Отправить результаты учителю';
                 }
-            } catch (error) {
-                console.error('Fetch error:', error);
-                showStatus('❌ Ошибка сети. Проверьте интернет.', 'error');
-            }
+            })
+            .catch(error => {
+                statusEl.textContent = '❌ Ошибка сети. Проверь интернет.';
+                statusEl.style.color = '#c0392b';
+                sendBtn.disabled = false;
+                sendBtn.textContent = '📨 Отправить результаты учителю';
+            });
         }
     </script>
 </body>
